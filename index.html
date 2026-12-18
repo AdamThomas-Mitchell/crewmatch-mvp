@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cabin crew marketplace demo</title>
-<meta name="claude:search" content="A clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Follow a six step guided walkthrough, as the client, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with certificates and availability, send a booking request, chat, and approve new crew. Looks like a shipped premium web app with an obsidian top bar, champagne gold accents, serif headings and a warm ivory working area. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<title>Visota Air Talent demo</title>
+<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Follow a six step guided walkthrough, as the client, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with certificates and availability, send a booking request, chat, and approve new crew. Looks like a shipped premium web app with an obsidian top bar, champagne gold accents, serif headings and a warm ivory working area. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -171,7 +171,7 @@ dialog::backdrop{background:rgb(8 9 11/.6);backdrop-filter:blur(6px)}
 <body>
 <header class="pad">
   <div class="bar">
-    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#d2b57a" stroke-width="1.2"/><path d="M8 19.5l18-7.5-3.2 4.3 4.2 1-2 2-5.3-1-4.2 5.2-1-3.2z" fill="#d2b57a"/></svg>Crewbook <small>working name · demo</small></div>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#d2b57a" stroke-width="1.2"/><path d="M8 19.5l18-7.5-3.2 4.3 4.2 1-2 2-5.3-1-4.2 5.2-1-3.2z" fill="#d2b57a"/></svg>Visota <small>Air Talent</small></div>
     <span class="hdnote">Interactive demo · all names and rates are sample data</span>
     <button class="reset" id="reset">Restart demo</button>
   </div>
@@ -288,7 +288,7 @@ const STEPS=[
  ['profile','Crew profile','crew',()=>'The crew member keeps certificates and availability up to date. Tap calendar days to mark them unavailable.'],
  ['vetting','Team vets crew','admin',()=>'Nobody goes live unchecked. Tick each document for an applicant, then press <b>Approve and publish</b>.']];
 const ROLE_OF=v=>STEPS.find(x=>x[0]===v)[2];
-const ROLE_NAME={client:'Client',crew:'Crew',admin:'Crewbook team'};
+const ROLE_NAME={client:'Client',crew:'Crew',admin:'Visota team'};
 
 function routeSvg(j){
   return `<svg viewBox="0 0 400 120" role="img" aria-label="Route ${j.from} to ${j.to}">
@@ -361,7 +361,7 @@ function profileBody(c,ctx){
   <div class="sec"><h3>Aircraft types</h3><div class="chips">${c.types.map(t=>`<span class="tag acc">${t}</span>`).join('')}</div></div>
   <div class="sec"><h3>Qualifications and certificates</h3><div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>Issued by</th><th>Expires</th><th>Status</th></tr></thead><tbody>
   ${c.certs.map(([n,i,e])=>{const [k,t]=certState(e,until);return `<tr><td>${n}</td><td>${i}</td><td>${fmt(e)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('')}</tbody></table></div>
-  ${c.status==='live'?'<p class="note">Documents checked by the Crewbook team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
+  ${c.status==='live'?'<p class="note">Documents checked by the Visota team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
   <div class="sec"><h3>Availability</h3>${calStrip(c,ctx==='client'?S.job.start:iso(today()),ctx==='client'?S.job.end:'',ctx==='crew')}</div>`;
 }
 function openProfile(id){
@@ -438,7 +438,7 @@ function render(){
   const k=STEPS.findIndex(x=>x[0]===S.view);
   document.getElementById('nav').innerHTML=STEPS.map(([v,t,r],i)=>`<li class="${i===k?'on':i<k?'done':''}"><button data-go="${v}" ${i===k?'aria-current="step"':''}><span class="num">${i<k?'✓':i+1}</span><b>${t}</b><small>${ROLE_NAME[r]}</small></button>${badge(v)}</li>`).join('');
   const me=byId(S.me);
-  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the client<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">CB</span><span>You are<b>The Crewbook team</b></span>`;
+  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the client<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">V</span><span>You are<b>The Visota team</b></span>`;
   const nx=STEPS[k+1];
   document.getElementById('guide').innerHTML=`<div class="who2">${who}</div><p class="hint"><em>Step ${k+1} of ${STEPS.length}</em>${STEPS[k][3]()}</p>
    <div class="gnav">${k?`<button class="btn alt sm" data-go="${STEPS[k-1][0]}">Back</button>`:''}${nx?`<button class="btn gold sm" data-go="${nx[0]}">Next<span class="nl">: ${nx[1].toLowerCase()}</span></button>`:'<button class="btn gold sm" data-go="post">Back to the start</button>'}</div>`;
