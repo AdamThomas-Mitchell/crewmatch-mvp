@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabin crew marketplace demo</title>
+<meta name="claude:search" content="A clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Switch between client, crew and admin views to post a trip, see ranked crew matches, open verified profiles with certificates and availability, send a booking request, chat, and approve new crew. Looks like a shipped web app with a dark top bar and white working area. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5f636d,#a2a7b2);
+--panel:light-dark(#f4f4f1,#181b21);--line:light-dark(#e2e2dc,#2a2e37);--card:light-dark(#ffffff,#14171c);
+--top:#16181d;--acc:light-dark(#2350e6,#7d97ff);--accbg:light-dark(#e8edff,#1c2547);
+--ok:light-dark(#11804c,#4fd18f);--okbg:light-dark(#e4f5ec,#12301f);
+--warn:light-dark(#a96300,#f0b44c);--warnbg:light-dark(#fdf1dc,#33270f);
+--bad:light-dark(#c2311d,#ff7a66);--badbg:light-dark(#fde7e3,#3a1712)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+h2{font-size:22px;font-weight:700}
+h3{font-size:17px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pad{padding-inline:max(4vw,16px)}
+header{background:var(--top);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:12px;max-width:1280px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Plus Jakarta Sans",sans-serif;margin-right:auto}
+.logo small{font:500 13px Inter,sans-serif;color:#9aa0ab}
+.roles{display:flex;background:#2a2d35;border-radius:12px;padding:4px;gap:4px}
+.roles button{border:0;background:none;color:#c9cdd5;min-height:40px;padding:0 16px;border-radius:9px;font-weight:600}
+.roles button[aria-pressed=true]{background:#fff;color:#16181d}
+nav{background:var(--top);border-top:1px solid #2a2d35}
+nav .in{display:flex;gap:4px;overflow-x:auto;max-width:1280px;margin:auto}
+nav a{flex:none;color:#b8bdc7;text-decoration:none;padding:12px 14px;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
+nav a.on{color:#fff;border-color:#7d97ff}
+nav a .n{background:#e8553d;color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-left:6px}
+main{max-width:1280px;margin:auto;padding-block:28px 60px}
+.note{font-size:13px;color:var(--mute)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.panel{background:var(--panel);border-radius:16px;padding:20px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.f{margin-bottom:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+input,select,textarea{width:100%;font-size:16px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{min-height:90px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 13px;font-size:14px;min-height:36px}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{border:0;background:var(--acc);color:#fff;font-weight:700;min-height:46px;padding:0 20px;border-radius:11px}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:none;border:1px solid var(--bad);color:var(--bad)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:var(--panel);color:var(--mute);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.acc{background:var(--accbg);color:var(--acc)}
+.ver{display:inline-flex;align-items:center;gap:4px;color:var(--acc);font-weight:700;font-size:13px}
+.av{flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;width:48px;height:48px}
+.av.lg{width:76px;height:76px;font-size:26px}
+.route{background:var(--top);color:#fff;border-radius:16px;padding:20px;overflow:hidden}
+.route svg{width:100%;height:auto;display:block}
+.route .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-top:14px}
+.route .meta div{font-size:13px;color:#9aa0ab}.route .meta b{display:block;color:#fff;font-size:16px}
+.matches{display:grid;gap:14px}
+.m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:start}
+.m .who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.m .sub{color:var(--mute);font-size:14px}
+.score{text-align:right}
+.score b{font:800 30px "Plus Jakarta Sans",sans-serif;color:var(--acc)}
+.meter{height:6px;background:var(--panel);border-radius:9px;margin:6px 0 4px;width:120px;margin-left:auto}
+.meter i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+.m .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.m.dim{opacity:.62}
+@media(max-width:600px){.m{grid-template-columns:auto minmax(0,1fr)}.score{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:12px}.meter{margin:0}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters select{width:auto}
+.tog{display:inline-flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:44px}
+.tog input{width:20px;min-height:20px;height:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal div,.cal button{border:0;border-radius:8px;padding:6px 2px;text-align:center;font-size:13px;background:var(--okbg);color:var(--ok);min-height:40px}
+.cal .off{background:var(--panel);color:var(--mute);text-decoration:line-through}
+.cal .trip{outline:2px solid var(--acc);outline-offset:-2px}
+.cal .dow{background:none;color:var(--mute);min-height:0;padding:0}
+.chat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-height:520px}
+@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}}
+.list{background:var(--panel);border-right:1px solid var(--line)}
+.list button{display:flex;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:14px}
+.list button.on{background:var(--card)}
+.list .av{width:40px;height:40px;font-size:14px}
+.thread{display:flex;flex-direction:column}
+.thead{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:420px}
+.bub{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--panel)}
+.bub.me{align-self:flex-end;background:var(--acc);color:#fff}
+.bub.sys{align-self:center;background:none;color:var(--mute);font-size:13px;text-align:center}
+.bub small{display:block;opacity:.7;font-size:12px}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px}
+.stats div{background:var(--panel);border-radius:14px;padding:16px}
+.stats b{display:block;font:800 34px "Plus Jakarta Sans",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.tour{background:var(--accbg);color:var(--ink)}
+.tour .in{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1280px;margin:auto;padding-block:10px;font-size:14px}
+.tour button{border:0;background:none;color:var(--acc);font-weight:700;text-decoration:underline;padding:6px 2px;min-height:36px}
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,94vw);max-height:90vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+.dl{padding:24px;overflow-y:auto;max-height:90vh}
+.x{float:right;border:0;background:var(--panel);border-radius:50%;width:44px;height:44px;font-size:20px}
+.ph{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.kv div{background:var(--panel);border-radius:12px;padding:12px;font-size:14px;color:var(--mute)}
+.kv b{display:block;color:var(--ink);font-size:15px}
+.sec{margin-top:22px}.sec h3{margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--top);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw}
+.toast.on{opacity:1}
+.doc{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vq{display:grid;gap:16px}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="pad">
+  <div class="bar">
+    <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#7d97ff"/><path d="M6 17l17-7-3 4 4 1-2 2-5-1-4 5-1-3-6-1z" fill="#fff"/></svg>Crewbook <small>working name · demo</small></div>
+    <div class="roles" role="group" aria-label="View as">
+      <button id="r-client" data-role="client">Client</button>
+      <button id="r-crew" data-role="crew">Crew</button>
+      <button id="r-admin" data-role="admin">Admin</button>
+    </div>
+  </div>
+</header>
+<nav class="pad"><div class="in" id="nav"></div></nav>
+<div class="tour pad"><div class="in"><b>Demo tour:</b>
+  <button data-go="post">Post a trip</button>·<button data-go="matches">See matched crew</button>·<button data-go="requests">Crew accepts the request</button>·<button data-go="bookings">Chat about the trip</button>·<button data-go="vetting">Admin vets new crew</button>
+  <span class="note" style="margin-left:auto">All people, companies and rates are sample data. <button id="reset">Reset demo</button></span></div></div>
+<main class="pad" id="app"><p>Loading the demo…</p></main>
+<dialog id="dlg"><div class="dl" id="dlgc"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const AP={FAB:['Farnborough','London'],LTN:['London Luton','London'],BQH:['Biggin Hill','London'],GVA:['Geneva','Geneva'],NCE:['Nice','Nice'],LBG:['Paris Le Bourget','Paris'],ZRH:['Zurich','Zurich'],IBZ:['Ibiza','Ibiza'],OLB:['Olbia','Olbia']};
+const TYPES=['Global 6000','Global 7500','Gulfstream G650','Falcon 7X','Falcon 8X','Challenger 350','Phenom 300','Citation Latitude','Airbus ACJ319','Boeing BBJ'];
+const CERTS=['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3','Security awareness','Fire and smoke training','Water survival'];
+const LANGS=['English','French','Italian','German','Spanish','Arabic','Russian','Portuguese','Polish'];
+const COLORS=['#2350e6','#c2311d','#11804c','#8a3ffc','#a96300','#0f7c8c','#b3246b','#4b5563','#d0571f','#3d6b00'];
+const std=(y1,y2,y3,y4,y5,y6)=>[['EASA cabin crew attestation','EASA / national authority',y1],['Aviation first aid','Approved training organisation',y2],['Food hygiene level 3','Food safety awarding body',y3],['Security awareness','Operator security programme',y4],['Fire and smoke training','Approved training organisation',y5],['Water survival','Approved training organisation',y6]];
+const SEED_CREW=[
+ {id:'c1',name:'Sophie Laurent',base:'FAB',langs:['English','French','Italian'],years:9,types:['Global 6000','Global 7500','Falcon 7X'],rate:450,status:'live',
+  about:'Former long-haul first class crew, nine years in VVIP business aviation. Known for silver service, fine wine and discreet family travel.',
+  certs:[...std('2029-03-01','2027-09-14','2028-05-02','2027-11-30','2027-06-20','2027-06-20'),['SEP Global 6000','Operator training',  '2027-08-31'],['SEP Falcon 7X','Operator training','2027-04-30']],off:[['2027-01-20','2027-01-24']]},
+ {id:'c2',name:'Amira Haddad',base:'LTN',langs:['English','Arabic','French'],years:12,types:['Gulfstream G650','Global 6000','Airbus ACJ319'],rate:520,status:'live',
+  about:'Twelve years on heads-of-state and Gulf family charters. Calm under pressure, strong on long-range catering planning.',
+  certs:[...std('2028-10-01','2027-05-03','2027-12-12','2027-07-01','2027-03-15','2027-03-15'),['SEP Global 6000','Operator training','2027-01-10'],['SEP Gulfstream G650','Operator training','2027-10-10']],off:[]},
+ {id:'c3',name:'Jonas Weber',base:'ZRH',langs:['German','English'],years:6,types:['Challenger 350','Falcon 7X'],rate:380,status:'live',
+  about:'Swiss-based, ex-Lufthansa. Short notice specialist for ski season shuttles.',
+  certs:[...std('2028-01-01','2027-04-11','2027-08-08','2027-05-01','2027-02-01','2027-02-01'),['SEP Challenger 350','Operator training','2027-07-07']],off:[]},
+ {id:'c4',name:'Elena Rossi',base:'NCE',langs:['Italian','English','French'],years:8,types:['Global 6000','Falcon 8X'],rate:430,status:'live',
+  about:'Riviera based, regular on summer Mediterranean rotations and yacht owner flights.',
+  certs:[...std('2028-06-01','2027-06-30','2027-10-01','2027-09-01','2027-05-05','2027-05-05'),['SEP Global 6000','Operator training','2027-09-30']],off:[['2027-01-08','2027-01-11']]},
+ {id:'c5',name:'Chloe Bennett',base:'BQH',langs:['English','Spanish'],years:4,types:['Phenom 300','Citation Latitude','Challenger 350'],rate:320,status:'live',
+  about:'Light and midsize jet specialist, also holds a WSET level 2 in wine.',
+  certs:[...std('2028-02-01','2027-03-03','2027-04-04','2027-02-02','2027-01-30','2027-01-30'),['SEP Challenger 350','Operator training','2027-06-06']],off:[]},
+ {id:'c6',name:'Marta Kowalska',base:'GVA',langs:['Polish','English','Russian','French'],years:10,types:['Boeing BBJ','Airbus ACJ319','Gulfstream G650'],rate:500,status:'live',
+  about:'Bizliner lead cabin attendant, used to running a three-person cabin team.',
+  certs:[...std('2028-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01'),['SEP Boeing BBJ','Operator training','2027-12-01'],['SEP Gulfstream G650','Operator training','2027-05-01']],off:[]},
+ {id:'c7',name:'Thomas Dubois',base:'LBG',langs:['French','English'],years:7,types:['Falcon 7X','Falcon 8X','Global 6000'],rate:410,status:'live',
+  about:'Paris based, ex-Air France La Première. Trained pastry chef.',
+  certs:[...std('2028-04-01','2027-10-10','2027-10-10','2027-10-10','2027-04-04','2027-04-04'),['SEP Global 6000','Operator training','2027-06-15'],['SEP Falcon 7X','Operator training','2027-06-15']],off:[]},
+ {id:'c8',name:'Isabel Costa',base:'LTN',langs:['Portuguese','English','Spanish'],years:5,types:['Global 6000','Gulfstream G650'],rate:400,status:'pending',applied:'3 days ago',
+  about:'Moving from a fractional operator to freelance. Looking for Global and Gulfstream work.',
+  certs:[...std('2028-11-01','2027-07-07','2027-09-09','2027-07-07','2027-02-20','2026-11-30'),['SEP Global 6000','Operator training','2027-05-31']],off:[]},
+ {id:'c9',name:'Nadia Petrova',base:'GVA',langs:['Russian','English','French'],years:11,types:['Gulfstream G650','Global 7500'],rate:490,status:'pending',applied:'yesterday',
+  about:'Ultra long range specialist, eleven years with a Geneva management company.',
+  certs:[...std('2029-01-01','2027-12-01','2028-01-01','2027-12-01','2027-09-01','2027-09-01'),['SEP Gulfstream G650','Operator training','2027-11-01']],off:[]},
+ {id:'c10',name:'Liam O\'Connor',base:'FAB',langs:['English'],years:3,types:['Citation Latitude'],rate:300,status:'pending',applied:'today',
+  about:'Three years on midsize jets, keen to step up to large cabin.',
+  certs:[...std('2028-09-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01')],off:[]}
+];
+const SEED_JOB={from:'FAB',to:'NCE',start:'2027-01-09',end:'2027-01-12',type:'Global 6000',crew:1,langs:['French'],certs:['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3'],rate:475,notes:'Family of four, two children. Owner prefers Mediterranean menus and a quiet, discreet service.'};
+const SEED_BOOK=[
+ {id:'b1',crew:'c7',client:'Altair Jet Management',from:'LBG',to:'GVA',start:'2026-12-21',end:'2026-12-22',type:'Falcon 7X',rate:410,status:'confirmed',
+  msgs:[['client','Hi Thomas, are you free for a Le Bourget to Geneva on the 21st, back on the 22nd?'],['crew','Yes, available. Any dietary notes for the passengers?'],['client','One vegetarian, one nut allergy. Catering is from the usual Le Bourget caterer.'],['crew','Perfect, I will confirm the order the day before and check the allergy labels on delivery.'],['sys','Booking confirmed. Rate and contract agreed off-platform.']]},
+ {id:'b2',crew:'c1',client:'Kestrel Charter',from:'LTN',to:'IBZ',start:'2027-02-03',end:'2027-02-05',type:'Global 7500',rate:470,status:'pending',
+  msgs:[['client','Hello Sophie, we have a Luton to Ibiza on a Global 7500, 3 to 5 Feb, eight passengers. Would you be available?']]}
+];
+const fresh=()=>({role:'client',view:'post',job:JSON.parse(JSON.stringify(SEED_JOB)),crew:JSON.parse(JSON.stringify(SEED_CREW)),book:JSON.parse(JSON.stringify(SEED_BOOK)),me:'c1',sel:null,f:{avail:false,ver:true,sort:'score'},reasons:{}});
+let S;
+const h=self.claude?.hot;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmt=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const fmtS=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
+const col=id=>COLORS[(parseInt(id.slice(1))-1)%COLORS.length];
+const av=(c,cls='')=>`<span class="av ${cls}" style="background:${col(c.id)}" aria-hidden="true">${ini(c.name)}</span>`;
+const byId=id=>S.crew.find(c=>c.id===id);
+const city=code=>AP[code][1];
+const tick='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 2h3v3l2 3-2 3v3h-3l-2 2-2-2H3v-3L1 8l2-3V2h3z" fill="currentColor"/><path d="M5 8l2 2 4-4" stroke="#fff" stroke-width="1.8" fill="none"/></svg>';
+const verified=c=>c.status==='live'?`<span class="ver">${tick} Verified</span>`:'';
+function save(){try{h?.snapshot(()=>S)}catch(e){}}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* availability and certificates */
+const isOff=(c,d)=>c.off.some(([a,b])=>d>=a&&d<=b);
+const availFor=(c,a,b)=>{for(let d=D(a);d<=D(b);d.setDate(d.getDate()+1))if(isOff(c,iso(d)))return false;return true};
+const cert=(c,n)=>c.certs.find(x=>x[0]===n);
+function certState(exp,until){
+  const t=iso(today());
+  if(exp<t)return['bad','Expired'];
+  if(until&&exp<until)return['bad','Expires before trip ends'];
+  if(days(t,exp)<=60)return['warn','Expires soon'];
+  return['ok','Valid'];
+}
+
+/* matching: transparent points out of 100 */
+function score(c,j){
+  const r=[];let s=0;
+  const type=c.types.includes(j.type);r.push([type,`Flies ${j.type}`,25]);if(type)s+=25;
+  const sep=cert(c,'SEP '+j.type);const sepOk=sep&&sep[2]>=j.end;
+  r.push([sepOk,sep?(sepOk?`SEP ${j.type} valid`:`SEP ${j.type} expires ${fmtS(sep[2])}`):`No SEP ${j.type}`,15]);if(sepOk)s+=15;
+  const need=j.certs.length;let got=0;
+  j.certs.forEach(n=>{const x=cert(c,n);const ok=x&&x[2]>=j.end;if(ok)got++;else r.push([false,x?`${n} expires ${fmtS(x[2])}`:`Missing ${n}`,0])});
+  s+=need?Math.round(25*got/need):25;if(got===need)r.push([true,'All required certificates valid',25]);
+  const lg=j.langs.filter(l=>c.langs.includes(l));
+  if(j.langs.length){r.push([lg.length===j.langs.length,lg.length===j.langs.length?`Speaks ${j.langs.join(', ')}`:`Missing ${j.langs.filter(l=>!c.langs.includes(l)).join(', ')}`,15]);s+=Math.round(15*lg.length/j.langs.length)}else s+=15;
+  const av=availFor(c,j.start,j.end);r.push([av,av?'Available all trip dates':'Unavailable on trip dates',15]);if(av)s+=15;
+  const near=c.base===j.from?2:city(c.base)===city(j.from)?1:0;
+  r.push([near>0,near===2?`Based at ${j.from}`:near===1?`Based nearby (${c.base})`:`Based in ${city(c.base)}`,5]);s+=near?5:0;
+  if(c.rate>j.rate){r.push([false,`Rate £${c.rate} above budget`,0]);s-=10}
+  return{s:Math.max(0,Math.min(100,s)),r,av};
+}
+
+/* ---------- views ---------- */
+const NAV={client:[['post','Post a trip'],['matches','Matched crew'],['bookings','Bookings and messages']],crew:[['profile','My profile'],['requests','Booking requests']],admin:[['vetting','Crew vetting']]};
+const ROLE_OF=v=>Object.keys(NAV).find(r=>NAV[r].some(x=>x[0]===v));
+
+function routeSvg(j){
+  return `<svg viewBox="0 0 400 120" role="img" aria-label="Route ${j.from} to ${j.to}">
+  <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7d97ff"/><stop offset="1" stop-color="#e8553d"/></linearGradient></defs>
+  <path d="M40 92 Q200 -10 360 92" fill="none" stroke="url(#g)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <circle cx="40" cy="92" r="7" fill="#7d97ff"/><circle cx="360" cy="92" r="7" fill="#e8553d"/>
+  <g transform="translate(200 40) rotate(8)"><path d="M-22 0 L18 -3 Q26 0 18 3 L-22 0Z M-4 -1 L-14 -16 L-8 -16 L6 -1Z M-4 1 L-14 16 L-8 16 L6 1Z M-20 0 L-26 -8 L-22 -8 L-14 0Z" fill="#fff"/></g>
+  <text x="40" y="116" fill="#fff" font-size="20" font-weight="800" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">${j.from}</text>
+  <text x="360" y="116" fill="#fff" font-size="20" font-weight="800" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">${j.to}</text></svg>`;
+}
+function routeCard(j,extra=''){
+  return `<div class="route">${routeSvg(j)}
+  <div class="meta"><div>From<b>${AP[j.from][0]}</b></div><div>To<b>${AP[j.to][0]}</b></div><div>Dates<b>${fmtS(j.start)} to ${fmtS(j.end)}</b></div><div>Aircraft<b>${j.type}</b></div><div>Day rate<b>up to £${j.rate}</b></div><div>Crew<b>${j.crew} cabin attendant${j.crew>1?'s':''}</b></div></div>${extra}</div>`;
+}
+const opt=(arr,v,lab=x=>x)=>arr.map(x=>`<option value="${x}" ${x===v?'selected':''}>${lab(x)}</option>`).join('');
+const chipSet=(id,all,on)=>`<div class="chips" id="${id}">${all.map(x=>`<button type="button" class="chip" data-v="${x}" aria-pressed="${on.includes(x)}">${x}</button>`).join('')}</div>`;
+
+function vPost(){
+  const j=S.job;const live=S.crew.filter(c=>c.status==='live');
+  const n=live.filter(c=>score(c,j).s>=70).length;
+  return `<div class="head"><div><h1>Post a trip</h1><p>Tell us the route, dates and aircraft. Crew are matched on type experience, valid certificates, languages and availability.</p></div></div>
+  <div class="grid2"><form class="card" id="jobf">
+   <div class="row"><div class="f"><label for="j-from">From</label><select id="j-from">${opt(Object.keys(AP),j.from,k=>`${AP[k][0]} (${k})`)}</select></div>
+   <div class="f"><label for="j-to">To</label><select id="j-to">${opt(Object.keys(AP),j.to,k=>`${AP[k][0]} (${k})`)}</select></div></div>
+   <div class="row"><div class="f"><label for="j-start">Start</label><input type="date" id="j-start" value="${j.start}"></div>
+   <div class="f"><label for="j-end">End</label><input type="date" id="j-end" value="${j.end}"></div></div>
+   <div class="row"><div class="f"><label for="j-type">Aircraft type</label><select id="j-type">${opt(TYPES,j.type)}</select></div>
+   <div class="f"><label for="j-crew">Crew needed</label><select id="j-crew">${opt([1,2,3],j.crew)}</select></div>
+   <div class="f"><label for="j-rate">Max day rate (£)</label><input type="number" id="j-rate" min="100" step="5" value="${j.rate}"></div></div>
+   <div class="f"><label>Languages wanted</label>${chipSet('j-langs',LANGS,j.langs)}</div>
+   <div class="f"><label>Required certificates</label>${chipSet('j-certs',CERTS,j.certs)}<p class="note">A valid SEP for the aircraft type is always checked.</p></div>
+   <div class="f"><label for="j-notes">Notes for crew</label><textarea id="j-notes">${esc(j.notes)}</textarea></div>
+   <button class="btn" type="submit">Find matching crew</button>
+  </form>
+  <div>${routeCard(j,`<p style="margin:16px 0 0;color:#c9cdd5"><b style="color:#fff;font-size:22px">${n}</b> verified crew are a strong match right now.</p>`)}
+  <div class="panel" style="margin-top:16px"><h3>How it works for clients</h3><p class="note" style="font-size:15px">Every crew profile is checked by our team before it goes live. You see certificate expiry dates against your trip, send a booking request, and agree the contract directly. Payment stays off-platform in this first version.</p></div></div></div>`;
+}
+
+function vMatches(){
+  const j=S.job;
+  let L=S.crew.filter(c=>c.status==='live'||(!S.f.ver&&c.status==='pending')).map(c=>({c,...score(c,j)}));
+  if(S.f.avail)L=L.filter(x=>x.av);
+  L.sort(S.f.sort==='rate'?(a,b)=>a.c.rate-b.c.rate:(a,b)=>(b.av-a.av)||(b.s-a.s));
+  const sent=id=>S.book.find(b=>b.crew===id&&b.from===j.from&&b.start===j.start);
+  return `<div class="head"><div><h1>Matched crew</h1><p>${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}. Ranked by fit, with the reasons shown.</p></div><button class="btn alt sm" data-go="post">Edit trip</button></div>
+  <div class="filters"><label class="tog"><input type="checkbox" id="f-avail" ${S.f.avail?'checked':''}> Available only</label>
+  <label class="tog"><input type="checkbox" id="f-ver" ${S.f.ver?'checked':''}> Verified only</label>
+  <label for="f-sort" class="tog">Sort <select id="f-sort"><option value="score" ${S.f.sort==='score'?'selected':''}>Best match</option><option value="rate" ${S.f.sort==='rate'?'selected':''}>Lowest rate</option></select></label></div>
+  <div class="matches">${L.map(({c,s,r,av:ok})=>{const b=sent(c.id);return `<div class="card m ${ok?'':'dim'}">${av(c)}
+   <div><div class="who"><h3>${esc(c.name)}</h3>${verified(c)}${c.status==='pending'?'<span class="tag warn">Not yet vetted</span>':''}</div>
+   <div class="sub">${AP[c.base][0]} · ${c.years} yrs · ${c.langs.join(', ')} · £${c.rate}/day</div>
+   <div class="chips" style="margin-top:10px">${r.map(([g,t])=>`<span class="tag ${g?'ok':'bad'}">${g?'✓':'✕'} ${t}</span>`).join('')}</div>
+   <div class="acts"><button class="btn alt sm" data-prof="${c.id}">View profile</button>${b?`<span class="tag acc">Request ${b.status}</span>`:`<button class="btn sm" data-req="${c.id}" ${ok?'':'disabled'}>Request booking</button>`}</div></div>
+   <div class="score"><b>${s}%</b><div class="meter"><i style="width:${s}%"></i></div><span class="note">match</span></div></div>`}).join('')||'<div class="empty">No crew match these filters.</div>'}</div>`;
+}
+
+function calStrip(c,a,b,edit){
+  const st=D(a);st.setDate(st.getDate()-((st.getDay()+6)%7)-7);
+  let out=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
+  for(let i=0;i<28;i++){const d=new Date(st);d.setDate(st.getDate()+i);const s=iso(d);const off=isOff(c,s);const tr=s>=a&&s<=b;
+   const lab=`${fmtS(s)}${off?', unavailable':', available'}`;
+   out+=edit?`<button type="button" class="${off?'off':''} ${tr?'trip':''}" data-day="${s}" aria-label="${lab}">${d.getDate()}</button>`:`<div class="${off?'off':''} ${tr?'trip':''}" title="${lab}">${d.getDate()}</div>`}
+  return `<div class="cal">${out}</div><p class="note">Green is available, struck through is unavailable${a?', outlined days are the trip':''}.</p>`;
+}
+function profileBody(c,ctx){
+  const until=ctx==='client'?S.job.end:null;
+  return `<div class="ph">${av(c,'lg')}<div><h2>${esc(c.name)}</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${verified(c)}${c.status==='pending'?'<span class="tag warn">Awaiting vetting</span>':''}<span class="tag">Freelance cabin attendant</span></div></div></div>
+  <p style="margin:0">${esc(c.about)}</p>
+  <div class="kv"><div>Base<b>${AP[c.base][0]} (${c.base})</b></div><div>Experience<b>${c.years} years</b></div><div>Languages<b>${c.langs.join(', ')}</b></div><div>Day rate<b>£${c.rate}</b></div></div>
+  <div class="sec"><h3>Aircraft types</h3><div class="chips">${c.types.map(t=>`<span class="tag acc">${t}</span>`).join('')}</div></div>
+  <div class="sec"><h3>Qualifications and certificates</h3><div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>Issued by</th><th>Expires</th><th>Status</th></tr></thead><tbody>
+  ${c.certs.map(([n,i,e])=>{const [k,t]=certState(e,until);return `<tr><td>${n}</td><td>${i}</td><td>${fmt(e)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('')}</tbody></table></div>
+  ${c.status==='live'?'<p class="note">Documents checked by the Crewbook team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
+  <div class="sec"><h3>Availability</h3>${calStrip(c,ctx==='client'?S.job.start:iso(today()),ctx==='client'?S.job.end:'',ctx==='crew')}</div>`;
+}
+function openProfile(id){
+  const c=byId(id);const sc=score(c,S.job);
+  document.getElementById('dlgc').innerHTML=`<button class="x" data-close aria-label="Close">×</button>${profileBody(c,'client')}
+  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn" data-req="${c.id}" ${sc.av?'':'disabled'}>Request booking</button><button class="btn alt" data-close>Close</button></div>`;
+  document.getElementById('dlg').showModal();
+}
+function openRequest(id){
+  const c=byId(id);const j=S.job;
+  document.getElementById('dlgc').innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>Request ${esc(c.name.split(' ')[0])}</h2>
+  <p class="note" style="font-size:15px">${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}, £${Math.min(c.rate,j.rate)} per day.</p>
+  <form id="reqf"><div class="f"><label for="req-msg">Message</label><textarea id="req-msg">Hi ${esc(c.name.split(' ')[0])}, we have a ${j.type} trip from ${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}. ${esc(j.notes)} Would you be available?</textarea></div>
+  <button class="btn" type="submit" data-for="${c.id}">Send booking request</button></form>`;
+  const d=document.getElementById('dlg');if(!d.open)d.showModal();
+}
+
+function chatView(list,side){
+  if(!list.length)return '<div class="empty">No bookings yet. Post a trip and request crew to start one.</div>';
+  if(!list.some(b=>b.id===S.sel))S.sel=list[0].id;
+  const b=list.find(x=>x.id===S.sel);const c=byId(b.crew);
+  const other=x=>side==='client'?esc(byId(x.crew).name):esc(x.client);
+  const st={pending:'warn',confirmed:'ok',declined:'bad'};
+  return `<div class="chat"><div class="list">${list.map(x=>`<button data-sel="${x.id}" class="${x.id===S.sel?'on':''}">${side==='client'?av(byId(x.crew)):`<span class="av" style="background:#4b5563;width:40px;height:40px;font-size:14px">${ini(x.client)}</span>`}
+   <span><b>${other(x)}</b><br><span class="note">${x.from} to ${x.to} · ${fmtS(x.start)}</span><br><span class="tag ${st[x.status]}">${x.status}</span></span></button>`).join('')}</div>
+  <div class="thread"><div class="thead"><div><h3>${other(b)}</h3><span class="note">${AP[b.from][0]} to ${AP[b.to][0]} · ${fmtS(b.start)} to ${fmtS(b.end)} · ${b.type} · £${b.rate}/day</span></div>
+   ${side==='crew'&&b.status==='pending'?`<div style="display:flex;gap:8px"><button class="btn ok sm" data-acc="${b.id}">Accept</button><button class="btn bad sm" data-dec="${b.id}">Decline</button></div>`:`<span class="tag ${st[b.status]}">${b.status==='pending'?'Waiting for crew':b.status}</span>`}</div>
+   <div class="msgs" id="msgs">${b.msgs.map(([w,t])=>w==='sys'?`<div class="bub sys">${esc(t)}</div>`:`<div class="bub ${w===side?'me':''}"><small>${w==='client'?esc(b.client):esc(c.name)}</small>${esc(t)}</div>`).join('')}</div>
+   <form class="send" id="sendf"><label for="msg-in" class="note" hidden>Message</label><input id="msg-in" placeholder="Write a message" autocomplete="off"><button class="btn sm">Send</button></form></div></div>`;
+}
+const MYCLIENT='Altair Jet Management';
+function vBookings(){
+  const L=S.book.filter(b=>b.client===MYCLIENT);
+  return `<div class="head"><div><h1>Bookings and messages</h1><p>Signed in as ${MYCLIENT}. Each booking has its own chat with the crew member.</p></div></div>${chatView(L,'client')}`;
+}
+function vRequests(){
+  const me=byId(S.me);const L=S.book.filter(b=>b.crew===S.me);
+  return `<div class="head"><div><h1>Booking requests</h1><p>Signed in as ${esc(me.name)}. Accept or decline, and chat with the client.</p></div>${meSel()}</div>${chatView(L,'crew')}`;
+}
+function meSel(){return `<div><label for="me-sel">Signed in as</label><select id="me-sel" style="width:auto">${S.crew.filter(c=>c.status==='live').map(c=>`<option value="${c.id}" ${c.id===S.me?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`}
+function vProfile(){
+  const c=byId(S.me);
+  const exp=c.certs.filter(x=>certState(x[2])[0]!=='ok');
+  const pend=S.book.filter(b=>b.crew===c.id&&b.status==='pending').length;
+  return `<div class="head"><div><h1>My profile</h1><p>This is what clients see. Tap days in the calendar to mark yourself unavailable.</p></div>${meSel()}</div>
+  <div class="grid2"><div class="card">${profileBody(c,'crew')}</div>
+  <div style="display:grid;gap:16px">
+   <div class="route"><h3 style="color:#fff">Your week ahead</h3><div class="meta"><div>Booking requests<b style="font-size:28px">${pend}</b></div><div>Profile views this week<b style="font-size:28px">${14+parseInt(c.id.slice(1))*3}</b></div><div>Status<b>${c.status==='live'?'Verified and live':'Awaiting vetting'}</b></div></div>
+   ${pend?'<button class="btn" style="margin-top:14px" data-go="requests">Review requests</button>':''}</div>
+   <div class="panel"><h3>Certificate reminders</h3>${exp.length?exp.map(x=>{const [k,t]=certState(x[2]);return `<div class="doc"><span>${x[0]}<br><span class="note">${fmt(x[2])}</span></span><span class="tag ${k}">${t}</span></div>`}).join(''):'<p class="note">Everything is in date. We will remind you 60 days before anything expires.</p>'}</div>
+   <div class="panel"><h3>Documents</h3><p class="note">Upload a renewed certificate and it goes back to the team for a quick check.</p>
+   <label for="up" class="btn alt" style="display:inline-flex;align-items:center;margin:0">Upload a document</label><input type="file" id="up" hidden><p id="upn" class="note"></p></div>
+  </div></div>`;
+}
+function vVetting(){
+  const P=S.crew.filter(c=>c.status==='pending');const live=S.crew.filter(c=>c.status==='live');
+  const soon=[];live.forEach(c=>c.certs.forEach(x=>{if(certState(x[2])[0]!=='ok')soon.push([c,x])}));
+  return `<div class="head"><div><h1>Crew vetting</h1><p>Every document is checked before a profile goes live. Tick each document once you have seen the original.</p></div></div>
+  <div class="stats"><div><b>${live.length}</b><span>Verified crew live</span></div><div><b>${P.length}</b><span>Waiting for vetting</span></div><div><b>${S.book.length}</b><span>Booking requests</span></div><div><b>${S.book.filter(b=>b.status==='confirmed').length}</b><span>Confirmed bookings</span></div></div>
+  <div class="grid2"><div class="vq">${P.length?P.map(c=>{const chk=S.reasons[c.id]||{};const all=c.certs.every((_,i)=>chk[i]);const bad=c.certs.some(x=>certState(x[2])[0]==='bad');
+   return `<div class="card"><div class="ph" style="margin:0 0 10px">${av(c)}<div><h3>${esc(c.name)}</h3><span class="note">Applied ${c.applied} · ${AP[c.base][0]} · ${c.years} yrs · ${c.types.join(', ')}</span></div></div>
+   ${c.certs.map((x,i)=>{const [k,t]=certState(x[2]);return `<div class="doc"><label class="tog" style="font-weight:500"><input type="checkbox" data-chk="${c.id}:${i}" ${chk[i]?'checked':''}> ${x[0]}.pdf</label><span><span class="note">${fmt(x[2])}</span> <span class="tag ${k}">${t}</span></span></div>`}).join('')}
+   ${bad?'<p class="tag bad" style="margin-top:12px;white-space:normal">One certificate has expired. Ask for a renewal before approving.</p>':''}
+   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ok sm" data-appr="${c.id}" ${all&&!bad?'':'disabled'}>Approve and publish</button><button class="btn alt sm" data-ask="${c.id}">Ask for documents</button><button class="btn bad sm" data-rej="${c.id}">Reject</button></div></div>`}).join(''):'<div class="card empty">The queue is clear. New applicants appear here.</div>'}</div>
+  <div class="panel"><h3>Expiring certificates</h3><p class="note">Live crew with something expiring within 60 days.</p>
+   ${soon.length?soon.map(([c,x])=>{const [k,t]=certState(x[2]);return `<div class="doc"><span><b>${esc(c.name)}</b><br><span class="note">${x[0]}, ${fmt(x[2])}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="tag ${k}">${t}</span><button class="btn alt sm" data-remind="${esc(c.name)}">Remind</button></span></div>`}).join(''):'<p class="note">Nothing expiring soon.</p>'}</div></div>`;
+}
+const V={post:vPost,matches:vMatches,bookings:vBookings,profile:vProfile,requests:vRequests,vetting:vVetting};
+
+function render(){
+  const app=document.getElementById('app');
+  S.role=ROLE_OF(S.view);
+  document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===S.role));
+  const badge=v=>{const n=v==='requests'?S.book.filter(b=>b.crew===S.me&&b.status==='pending').length:v==='vetting'?S.crew.filter(c=>c.status==='pending').length:0;return n?`<span class="n">${n}</span>`:''};
+  document.getElementById('nav').innerHTML=NAV[S.role].map(([v,t])=>`<a href="#${v}" class="${v===S.view?'on':''}">${t}${badge(v)}</a>`).join('');
+  app.innerHTML=V[S.view]();
+  const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;
+  save();
+}
+function go(v){if(!V[v])return;S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
+
+/* ---------- events ---------- */
+function readJob(){
+  const g=id=>document.getElementById(id);if(!g('jobf'))return;
+  const j=S.job;j.from=g('j-from').value;j.to=g('j-to').value;j.start=g('j-start').value||j.start;j.end=g('j-end').value||j.end;
+  if(j.end<j.start)j.end=j.start;j.type=g('j-type').value;j.crew=+g('j-crew').value;j.rate=+g('j-rate').value||j.rate;j.notes=g('j-notes').value;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+  if(d.role){go(NAV[d.role][0][0]);return}
+  if(d.go){e.preventDefault();go(d.go);return}
+  if(t.id==='reset'){S=fresh();go('post');toast('Demo reset');return}
+  if(t.classList.contains('chip')&&t.closest('#jobf')){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const k=t.parentElement.id==='j-langs'?'langs':'certs';
+    const arr=S.job[k];const v=d.v;S.job[k]=on?[...arr,v]:arr.filter(x=>x!==v);readJob();render();return}
+  if(d.prof){openProfile(d.prof);return}
+  if(d.req&&!t.closest('#reqf')){openRequest(d.req);return}
+  if('close' in d){document.getElementById('dlg').close();return}
+  if(d.sel){S.sel=d.sel;render();return}
+  if(d.acc||d.dec){const b=S.book.find(x=>x.id===(d.acc||d.dec));b.status=d.acc?'confirmed':'declined';
+    b.msgs.push(['sys',d.acc?`${byId(b.crew).name} accepted. Booking confirmed, contract and payment agreed off-platform.`:`${byId(b.crew).name} declined this request.`]);
+    if(d.acc){const c=byId(b.crew);c.off.push([b.start,b.end])}
+    render();toast(d.acc?'Booking confirmed. The client has been emailed.':'Request declined');return}
+  if(d.appr){const c=byId(d.appr);c.status='live';render();toast(`${c.name} is verified and now appears in client matches`);return}
+  if(d.rej){const c=byId(d.rej);c.status='rejected';render();toast(`${c.name} rejected and told why by email`);return}
+  if(d.ask){toast(`Request for updated documents sent to ${byId(d.ask).name}`);return}
+  if(d.remind){toast(`Renewal reminder sent to ${d.remind}`);return}
+  if(d.day){const c=byId(S.me);const s=d.day;const i=c.off.findIndex(([a,b])=>s>=a&&s<=b);
+    if(i<0)c.off.push([s,s]);else{const [a,b]=c.off[i];c.off.splice(i,1);
+      const prev=D(s);prev.setDate(prev.getDate()-1);const next=D(s);next.setDate(next.getDate()+1);
+      if(a<s)c.off.push([a,iso(prev)]);if(b>s)c.off.push([iso(next),b])}
+    render();return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.closest('#jobf')){readJob();render();return}
+  if(t.id==='f-avail'){S.f.avail=t.checked;render()}
+  if(t.id==='f-ver'){S.f.ver=t.checked;render()}
+  if(t.id==='f-sort'){S.f.sort=t.value;render()}
+  if(t.id==='me-sel'){S.me=t.value;S.sel=null;render()}
+  if(t.dataset.chk){const [id,i]=t.dataset.chk.split(':');(S.reasons[id]??={})[i]=t.checked;render()}
+  if(t.id==='up'&&t.files[0]){document.getElementById('upn').textContent=`${t.files[0].name} uploaded. The team will check it within one working day.`;toast('Document sent for checking')}
+});
+const REPLIES={client:['Thanks, that works for us.','Great, I will send the catering order over shortly.','Perfect. The aircraft will be on stand two hours before departure.'],crew:['Sounds good, I will plan the menu around that.','Noted. I will be at the FBO two hours before departure.','Thank you, see you on the day.']};
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='jobf'){readJob();go('matches');return}
+  if(f.id==='reqf'){const id=f.querySelector('[data-for]').dataset.for;const c=byId(id);const j=S.job;
+    const b={id:'b'+Date.now(),crew:id,client:MYCLIENT,from:j.from,to:j.to,start:j.start,end:j.end,type:j.type,rate:Math.min(c.rate,j.rate),status:'pending',msgs:[['client',document.getElementById('req-msg').value.trim()||'Are you available?']]};
+    S.book.unshift(b);S.sel=b.id;S.me=id;document.getElementById('dlg').close();go('bookings');toast(`Request sent to ${c.name}. Switch to Crew to answer it.`);return}
+  if(f.id==='sendf'){const i=document.getElementById('msg-in');const v=i.value.trim();if(!v)return;
+    const b=S.book.find(x=>x.id===S.sel);const side=S.role==='crew'?'crew':'client';b.msgs.push([side,v]);render();
+    const other=side==='client'?'crew':'client';const sel=S.sel;
+    setTimeout(()=>{const bb=S.book.find(x=>x.id===sel);if(!bb)return;const R=REPLIES[other];bb.msgs.push([other,R[bb.msgs.length%R.length]]);if(S.sel===sel&&(S.view==='bookings'||S.view==='requests'))render()},1400);
+  }
+});
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!==S.view)go(v)});
+addEventListener('claude:export',e=>e.detail.setRows('#app',S.crew.map(c=>({Name:c.name,Base:AP[c.base][0],Status:c.status,Languages:c.langs.join(', '),Aircraft:c.types.join(', '),'Day rate':'£'+c.rate}))));
+
+function start(d){
+  S=d&&d.crew?d:fresh();
+  const v=location.hash.slice(1);if(V[v])S.view=v;
+  render();
+}
+h?.ready?h.ready(start):start(h?.data??null);
+}
+</script>
+</body>
+</html>
