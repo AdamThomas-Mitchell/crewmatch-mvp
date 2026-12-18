@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cabin crew marketplace demo</title>
-<meta name="claude:search" content="A clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Switch between client, crew and admin views to post a trip, see ranked crew matches, open verified profiles with certificates and availability, send a booking request, chat, and approve new crew. Looks like a shipped premium web app with an obsidian top bar, champagne gold accents, serif headings and a warm ivory working area. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<title>Visota Air Talent demo</title>
+<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Follow a six step guided walkthrough, as the client, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with certificates and availability, send a booking request, chat, and approve new crew. Looks like a shipped premium web app with an obsidian top bar, champagne gold accents, serif headings and a warm ivory working area. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,16 +35,34 @@ header{background:radial-gradient(120% 220% at 85% -40%,#2a2416 0,transparent 55
 .bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;max-width:1240px;margin:auto}
 .logo{display:flex;align-items:center;gap:12px;font:600 27px var(--serif);letter-spacing:.01em;margin-right:auto}
 .logo small{font:500 12px Manrope,sans-serif;color:#8d8a82;margin-left:4px;padding-left:12px;border-left:1px solid #2e2c27}
-.roles{display:flex;border:1px solid #2f2c26;border-radius:99px;padding:4px;gap:2px;background:#ffffff08}
-.roles button{border:0;background:none;color:#b7b2a7;min-height:40px;padding:0 18px;border-radius:99px;font-weight:600;font-size:14px;transition:background .2s,color .2s}
-.roles button:hover{color:#fff}
-.roles button[aria-pressed=true]{background:linear-gradient(180deg,#e2c993,#c3a464);color:#15130e}
-nav{background:var(--top);border-top:1px solid #1f1d19;border-bottom:1px solid #8a7444}
-nav .in{display:flex;gap:6px;overflow-x:auto;max-width:1240px;margin:auto}
-nav a{flex:none;color:#a29d92;text-decoration:none;padding:13px 14px;font-weight:600;font-size:14px;border-bottom:2px solid transparent;min-height:44px;transition:color .2s}
-nav a:hover{color:#f3efe6}
-nav a.on{color:#f3efe6;border-color:var(--goldhi)}
-nav a .n{background:var(--goldhi);color:#15130e;border-radius:99px;font-size:12px;font-weight:700;padding:1px 7px;margin-left:7px}
+.reset{border:1px solid #2f2c26;background:#ffffff08;color:#d8d3c8;border-radius:99px;min-height:40px;padding:0 16px;font-weight:600;font-size:13px}
+.reset:hover{border-color:#8a7444;color:#fff}
+.hdnote{font-size:12px;color:#8d8a82}
+nav{background:var(--top);border-top:1px solid #1f1d19}
+nav .in{max-width:1240px;margin:auto;overflow-x:auto;scrollbar-width:none;position:relative}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(118px,1fr));list-style:none;margin:0;padding:6px 0 18px}
+.steps li{position:relative}
+.steps li+li::before{content:"";position:absolute;top:21px;right:calc(50% + 20px);width:calc(100% - 40px);height:1px;background:#34302a}
+.steps li.done+li::before,.steps li.done+li.on::before{background:#8a7444}
+.steps button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:none;color:#8d8a82;padding:6px 4px;min-height:44px;text-align:center}
+.steps .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #3a362e;font:600 15px var(--serif);color:#b7b2a7;background:var(--top);transition:all .2s}
+.steps b{font-size:13px;font-weight:600;line-height:1.25;color:#b7b2a7}
+.steps small{font-size:11px;color:#6f6b63}
+.steps button:hover b{color:#f3efe6}
+.steps .done .num{border-color:#8a7444;color:var(--goldhi)}
+.steps .on .num{background:linear-gradient(180deg,#e2c993,#c3a464);border-color:transparent;color:#15130e;box-shadow:0 0 0 5px #d2b57a22}
+.steps .on b{color:#f3efe6}.steps .on small{color:var(--goldhi)}
+.steps .n{position:absolute;top:2px;left:calc(50% + 10px);background:#a7392f;color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:0 6px;line-height:18px}
+.guide{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 10px 30px -24px rgb(0 0 0/.4);position:sticky;top:0;z-index:5}
+.guide .in{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto;padding-block:14px}
+.who2{display:flex;align-items:center;gap:10px;flex:none}
+.who2 .av{width:38px;height:38px;font-size:15px}
+.who2 span{font-size:12px;color:var(--mute);line-height:1.3}.who2 b{display:block;font-size:14px;color:var(--ink)}
+.hint{flex:1 1 320px;margin:0;font-size:15px;padding-left:20px;border-left:1px solid var(--line)}
+.hint em{font-style:normal;color:var(--gold);font-weight:700;margin-right:6px}
+.gnav{display:flex;gap:8px;flex:none}
+@media(max-width:520px){.logo small,.nl{display:none}}
+@media(max-width:700px){.guide{position:static}.hint{padding-left:0;border-left:0;flex-basis:100%}.gnav{width:100%}.gnav .btn{flex:1}.hdnote{display:none}}
 main{max-width:1240px;margin:auto;padding-block:44px 80px}
 .note{font-size:13px;color:var(--mute)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
@@ -131,11 +149,6 @@ th{font-size:12px;color:var(--mute);font-weight:600}
 .stats b{display:block;font:600 48px/1.05 var(--serif)}
 .stats div:nth-child(2) b{color:var(--gold)}
 .stats span{font-size:13px;color:var(--mute)}
-.tour{background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
-.tour .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto;padding-block:8px;font-size:13px;color:var(--mute)}
-.tour .in>b{color:var(--ink)}
-.tour button{border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;padding:6px 2px;min-height:36px}
-.tour button:hover{color:var(--gold)}
 dialog{border:1px solid var(--line);border-radius:22px;padding:0;width:min(780px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgb(0 0 0/.6)}
 dialog::backdrop{background:rgb(8 9 11/.6);backdrop-filter:blur(6px)}
 .dl{padding:32px;overflow-y:auto;max-height:90vh}
@@ -158,18 +171,13 @@ dialog::backdrop{background:rgb(8 9 11/.6);backdrop-filter:blur(6px)}
 <body>
 <header class="pad">
   <div class="bar">
-    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#d2b57a" stroke-width="1.2"/><path d="M8 19.5l18-7.5-3.2 4.3 4.2 1-2 2-5.3-1-4.2 5.2-1-3.2z" fill="#d2b57a"/></svg>Crewbook <small>working name · demo</small></div>
-    <div class="roles" role="group" aria-label="View as">
-      <button id="r-client" data-role="client">Client</button>
-      <button id="r-crew" data-role="crew">Crew</button>
-      <button id="r-admin" data-role="admin">Admin</button>
-    </div>
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="none" stroke="#d2b57a" stroke-width="1.2"/><path d="M8 19.5l18-7.5-3.2 4.3 4.2 1-2 2-5.3-1-4.2 5.2-1-3.2z" fill="#d2b57a"/></svg>Visota <small>Air Talent</small></div>
+    <span class="hdnote">Interactive demo · all names and rates are sample data</span>
+    <button class="reset" id="reset">Restart demo</button>
   </div>
 </header>
-<nav class="pad"><div class="in" id="nav"></div></nav>
-<div class="tour pad"><div class="in"><b>Demo tour:</b>
-  <button data-go="post">Post a trip</button>·<button data-go="matches">See matched crew</button>·<button data-go="requests">Crew accepts the request</button>·<button data-go="bookings">Chat about the trip</button>·<button data-go="vetting">Admin vets new crew</button>
-  <span class="note" style="margin-left:auto">All people, companies and rates are sample data. <button id="reset">Reset demo</button></span></div></div>
+<nav class="pad" aria-label="Demo steps"><div class="in"><ol class="steps" id="nav"></ol></div></nav>
+<div class="guide pad"><div class="in" id="guide"></div></div>
 <main class="pad" id="app"><p>Loading the demo…</p></main>
 <dialog id="dlg"><div class="dl" id="dlgc"></div></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -272,8 +280,15 @@ function score(c,j){
 }
 
 /* ---------- views ---------- */
-const NAV={client:[['post','Post a trip'],['matches','Matched crew'],['bookings','Bookings and messages']],crew:[['profile','My profile'],['requests','Booking requests']],admin:[['vetting','Crew vetting']]};
-const ROLE_OF=v=>Object.keys(NAV).find(r=>NAV[r].some(x=>x[0]===v));
+const STEPS=[
+ ['post','Post a trip','client',()=>'A charter operator needs a cabin attendant. Adjust the trip if you like, then press <b>Find matching crew</b>.'],
+ ['matches','See matched crew','client',()=>'Crew are ranked by how well they fit, with the reasons shown. Open a profile, then press <b>Request booking</b>.'],
+ ['bookings','Message the crew','client',()=>'Every booking has its own chat. Send a message and the crew member replies.'],
+ ['requests','Crew accepts','crew',()=>`Now see it from ${esc(byId(S.me).name.split(' ')[0])}'s side. Press <b>Accept</b> to confirm the booking.`],
+ ['profile','Crew profile','crew',()=>'The crew member keeps certificates and availability up to date. Tap calendar days to mark them unavailable.'],
+ ['vetting','Team vets crew','admin',()=>'Nobody goes live unchecked. Tick each document for an applicant, then press <b>Approve and publish</b>.']];
+const ROLE_OF=v=>STEPS.find(x=>x[0]===v)[2];
+const ROLE_NAME={client:'Client',crew:'Crew',admin:'Visota team'};
 
 function routeSvg(j){
   return `<svg viewBox="0 0 400 120" role="img" aria-label="Route ${j.from} to ${j.to}">
@@ -346,7 +361,7 @@ function profileBody(c,ctx){
   <div class="sec"><h3>Aircraft types</h3><div class="chips">${c.types.map(t=>`<span class="tag acc">${t}</span>`).join('')}</div></div>
   <div class="sec"><h3>Qualifications and certificates</h3><div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>Issued by</th><th>Expires</th><th>Status</th></tr></thead><tbody>
   ${c.certs.map(([n,i,e])=>{const [k,t]=certState(e,until);return `<tr><td>${n}</td><td>${i}</td><td>${fmt(e)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('')}</tbody></table></div>
-  ${c.status==='live'?'<p class="note">Documents checked by the Crewbook team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
+  ${c.status==='live'?'<p class="note">Documents checked by the Visota team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
   <div class="sec"><h3>Availability</h3>${calStrip(c,ctx==='client'?S.job.start:iso(today()),ctx==='client'?S.job.end:'',ctx==='crew')}</div>`;
 }
 function openProfile(id){
@@ -419,11 +434,17 @@ const V={post:vPost,matches:vMatches,bookings:vBookings,profile:vProfile,request
 function render(){
   const app=document.getElementById('app');
   S.role=ROLE_OF(S.view);
-  document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.role===S.role));
-  const badge=v=>{const n=v==='requests'?S.book.filter(b=>b.crew===S.me&&b.status==='pending').length:v==='vetting'?S.crew.filter(c=>c.status==='pending').length:0;return n?`<span class="n">${n}</span>`:''};
-  document.getElementById('nav').innerHTML=NAV[S.role].map(([v,t])=>`<a href="#${v}" class="${v===S.view?'on':''}">${t}${badge(v)}</a>`).join('');
+  const badge=v=>{const n=v==='requests'?S.book.filter(b=>b.crew===S.me&&b.status==='pending').length:v==='vetting'?S.crew.filter(c=>c.status==='pending').length:0;return n?`<span class="n" aria-label="${n} waiting">${n}</span>`:''};
+  const k=STEPS.findIndex(x=>x[0]===S.view);
+  document.getElementById('nav').innerHTML=STEPS.map(([v,t,r],i)=>`<li class="${i===k?'on':i<k?'done':''}"><button data-go="${v}" ${i===k?'aria-current="step"':''}><span class="num">${i<k?'✓':i+1}</span><b>${t}</b><small>${ROLE_NAME[r]}</small></button>${badge(v)}</li>`).join('');
+  const me=byId(S.me);
+  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the client<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">V</span><span>You are<b>The Visota team</b></span>`;
+  const nx=STEPS[k+1];
+  document.getElementById('guide').innerHTML=`<div class="who2">${who}</div><p class="hint"><em>Step ${k+1} of ${STEPS.length}</em>${STEPS[k][3]()}</p>
+   <div class="gnav">${k?`<button class="btn alt sm" data-go="${STEPS[k-1][0]}">Back</button>`:''}${nx?`<button class="btn gold sm" data-go="${nx[0]}">Next<span class="nl">: ${nx[1].toLowerCase()}</span></button>`:'<button class="btn gold sm" data-go="post">Back to the start</button>'}</div>`;
   app.innerHTML=V[S.view]();
   const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;
+  const on=document.querySelector('.steps .on'),sc=on?.closest('.in');if(sc)sc.scrollLeft=on.offsetLeft-(sc.clientWidth-on.offsetWidth)/2;
   save();
 }
 function go(v){if(!V[v])return;S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
@@ -436,7 +457,6 @@ function readJob(){
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
-  if(d.role){go(NAV[d.role][0][0]);return}
   if(d.go){e.preventDefault();go(d.go);return}
   if(t.id==='reset'){S=fresh();go('post');toast('Demo reset');return}
   if(t.classList.contains('chip')&&t.closest('#jobf')){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const k=t.parentElement.id==='j-langs'?'langs':'certs';
@@ -475,7 +495,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='jobf'){readJob();go('matches');return}
   if(f.id==='reqf'){const id=f.querySelector('[data-for]').dataset.for;const c=byId(id);const j=S.job;
     const b={id:'b'+Date.now(),crew:id,client:MYCLIENT,from:j.from,to:j.to,start:j.start,end:j.end,type:j.type,rate:Math.min(c.rate,j.rate),status:'pending',msgs:[['client',document.getElementById('req-msg').value.trim()||'Are you available?']]};
-    S.book.unshift(b);S.sel=b.id;S.me=id;document.getElementById('dlg').close();go('bookings');toast(`Request sent to ${c.name}. Switch to Crew to answer it.`);return}
+    S.book.unshift(b);S.sel=b.id;S.me=id;document.getElementById('dlg').close();go('bookings');toast(`Request sent to ${c.name}. Press Next to see it from the crew side.`);return}
   if(f.id==='sendf'){const i=document.getElementById('msg-in');const v=i.value.trim();if(!v)return;
     const b=S.book.find(x=>x.id===S.sel);const side=S.role==='crew'?'crew':'client';b.msgs.push([side,v]);render();
     const other=side==='client'?'crew':'client';const sel=S.sel;
