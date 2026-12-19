@@ -111,6 +111,18 @@ section+section{border-top:1px solid var(--line)}
 .aud li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:1px;background:var(--gold)}
 @media(max-width:860px){.aud{grid-template-columns:1fr}}
 
+/* founders */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.team article{border:1px solid var(--line);padding:36px 34px;display:grid;grid-template-columns:112px 1fr;gap:28px;align-items:start}
+.photo{width:112px;height:112px;border-radius:50%;border:1px solid var(--golddim);display:grid;place-items:center;overflow:hidden;font:400 34px var(--serif);letter-spacing:.06em;color:var(--gold);background:var(--bg2)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.team .eyebrow{margin-bottom:10px}
+.team h3{font-size:28px;margin-bottom:14px}
+.team p:not(.eyebrow){color:var(--mute);font-size:16px}
+.team .li{display:inline-block;margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--gold)}
+@media(max-width:960px){.team{grid-template-columns:1fr}}
+@media(max-width:520px){.team article{grid-template-columns:1fr;gap:20px}}
+
 /* demo */
 .demo{background:var(--bg2)}
 .democard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;border:1px solid var(--line);background:var(--bg);padding:clamp(28px,5vw,56px)}
@@ -144,6 +156,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
 textarea{min-height:104px;resize:vertical}
 .hint{font-size:13px;color:var(--dim);margin-top:7px}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 26px;letter-spacing:0;text-transform:none;font-weight:400;cursor:pointer}
+.consent a{color:var(--gold)}
 .consent input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px;accent-color:var(--gold)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .status{margin-top:18px;font-size:15px}
@@ -168,6 +181,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <nav class="links" aria-label="Sections">
       <a href="#problem">Why Visota</a>
       <a href="#features">Features</a>
+      <a href="#founders">Founders</a>
       <a href="#demo">Demo</a>
     </nav>
     <a class="btn sm" href="#register">Register interest</a>
@@ -279,6 +293,37 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   </div>
 </section>
 
+<section id="founders">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="eyebrow">Founders</p><h2>Built from inside the cabin and the lab.</h2></div>
+      <p class="lead">Visota pairs first-hand experience of crewing private flights with the engineering to build a platform clients and crew can trust.</p>
+    </div>
+    <div class="team">
+      <article>
+        <!-- Photo: replace the initials with <img src="img/pavleta.jpg" alt="Pavleta Paskaleva"> -->
+        <div class="photo" aria-hidden="true">PP</div>
+        <div>
+          <p class="eyebrow">Co-founder &amp; COO</p>
+          <h3>Pavleta Paskaleva</h3>
+          <p>Private flight attendant with seven years in the cabin: five in commercial aviation and the last two in private aviation, flying with several operators. She knows first-hand how crew are found, vetted and booked today, and what clients expect on board.</p>
+          <!-- LinkedIn: <a class="li" href="https://www.linkedin.com/in/...">LinkedIn</a> -->
+        </div>
+      </article>
+      <article>
+        <!-- Photo: replace the initials with <img src="img/adam.jpg" alt="Adam Thomas-Mitchell"> -->
+        <div class="photo" aria-hidden="true">AT</div>
+        <div>
+          <p class="eyebrow">Co-founder &amp; CTO</p>
+          <h3>Adam Thomas-Mitchell</h3>
+          <p>AI researcher with a degree in mathematical physics, a master's in artificial intelligence and published research. Previously a full-stack software developer and machine learning engineer, he leads the technology behind Visota.</p>
+          <!-- LinkedIn: <a class="li" href="https://www.linkedin.com/in/...">LinkedIn</a> -->
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="demo" id="demo">
   <div class="wrap">
     <div class="democard">
@@ -329,7 +374,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
         <div class="f" id="reff" hidden><label for="ref">Referred by (optional)</label><input id="ref" name="referred_by" placeholder="Name of the person who'd vouch for you"></div>
         <div class="f"><label for="msg">Anything else (optional)</label><textarea id="msg" name="message" placeholder="Aircraft types, typical trips, what you'd need from the platform"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that Visota can store these details and email me about Visota Air Talent. I can ask for them to be deleted at any time.</label>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that Visota can store these details and email me about Visota Air Talent. I can ask for them to be deleted at any time. See our <a href="privacy/">privacy policy</a>.</label>
         <button class="btn" type="submit" id="send">Register interest</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
       </div>
@@ -348,6 +393,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <a class="logo" href="./"><span class="wm">Visota</span></a>
     <a href="demo/">Demo</a>
     <a href="#register">Register interest</a>
+    <a href="privacy/">Privacy</a>
     <span>© 2026 Visota</span>
   </div>
 </footer>
