@@ -1,6 +1,6 @@
 # Visota Air Talent
 
-Visota Air Talent is the crew platform from Visota: a referral-only marketplace connecting private aviation clients with vetted freelance cabin crew. GitHub Pages serves this repository as a static site.
+Visota Air Talent is the crew platform from Visota: a referral-only marketplace connecting private aviation clients with vetted freelance cabin crew. GitHub Pages serves this repository as a static site at https://www.visota.co.uk (set by the `CNAME` file).
 
 - `index.html`: the landing page. Explains the problem and the core features (including referral-only crew) and has a "Register your interest" form.
 - `demo/index.html`: the clickable, single-file MVP demo. All people, companies and rates are sample data.
