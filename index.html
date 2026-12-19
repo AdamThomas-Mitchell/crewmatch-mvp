@@ -3,532 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visota Air Talent demo</title>
-<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Follow a six step guided walkthrough, as the client, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with referrals, certificates and availability, refer a colleague, send a booking request, chat, and approve new crew. Looks like a shipped premium web app in a dark Champagne Night style: warm black surfaces, sparing champagne gold, a letterspaced Marcellus wordmark with a fine gold rule, engraved-style headings, uppercase tracked labels and buttons, sharp corners and hairlines with no shadows. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<title>Visota Air Talent · Vetted cabin crew for private aviation, by referral only</title>
+<meta name="description" content="Visota Air Talent connects private aviation clients with vetted freelance flight attendants. Crew join by referral only and every certificate is checked before a profile goes live. Register your interest.">
+<meta property="og:title" content="Visota Air Talent">
+<meta property="og:description" content="Vetted freelance cabin crew for private aviation. Referral only.">
+<meta name="theme-color" content="#0f0e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---bg:light-dark(#f6f4ef,#0f0e0c);--ink:light-dark(#121418,#f1ece2);--mute:light-dark(#6b6a66,#9a9488);
---panel:light-dark(#efece5,#15130f);--line:light-dark(#e2ddd2,#2e2a23);--card:light-dark(#ffffff,#191714);
---top:#0f0e0c;--top2:#191714;--gold:light-dark(#9a7a3e,#cdb07c);--goldhi:#cdb07c;
---acc:light-dark(#121418,#f1ece2);--accink:light-dark(#ffffff,#0f0e0c);--accbg:light-dark(#f3ecdf,#2a2419);
---ok:light-dark(#2d6a4f,#8fbf9a);--okbg:light-dark(#e7f0ea,#17251b);
---warn:light-dark(#8f6418,#e0b866);--warnbg:light-dark(#f6eedc,#2b2310);
---bad:light-dark(#8e2b25,#f08b80);--badbg:light-dark(#f6e6e3,#2e1513);
---shadow:none;
+--bg:#0f0e0c;--bg2:#15130f;--card:#191714;--ink:#f1ece2;--mute:#9a9488;--dim:#6f6b63;
+--line:#2e2a23;--line2:#3a3226;--gold:#cdb07c;--golddim:#8a7444;--ok:#8fbf9a;--bad:#f08b80;
 --serif:Marcellus,"Iowan Old Style",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+html{scroll-behavior:smooth}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-h1,h2{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:0}
-h1{font-size:clamp(38px,5vw,58px)}
-h2{font-size:30px}
-h3{font-size:16px;font-weight:700;margin:0;line-height:1.3}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:0}
+h1{font-size:clamp(42px,6.4vw,84px);line-height:1.02}
+h2{font-size:clamp(32px,3.8vw,48px);line-height:1.08}
+h3{font-size:22px;line-height:1.2}
+p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.pad{padding-inline:max(4vw,16px)}
-header{background:var(--top);color:#f3efe6}
-.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:18px;max-width:1240px;margin:auto}
-.logo{display:flex;align-items:baseline;gap:14px;font:400 24px var(--serif);letter-spacing:.34em;text-transform:uppercase;margin-right:auto}
-.logo .wm{padding-bottom:4px;border-bottom:1px solid #cdb07c}
-.logo small{font:500 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:none;color:#9a9488}
-.reset{border:1px solid #2f2c26;background:none;color:#d8d3c8;border-radius:2px;min-height:40px;padding:0 16px;font-weight:600;font-size:13px}
-.reset:hover{border-color:#8a7444;color:#fff}
-.hdnote{font-size:12px;color:#8d8a82}
-nav{background:var(--top);border-top:1px solid #1f1d19;border-bottom:1px solid #3a3226;box-shadow:inset 0 -4px 0 var(--top),inset 0 -5px 0 #2a251d}
-nav .in{max-width:1240px;margin:auto;overflow-x:auto;scrollbar-width:none;position:relative}
-.steps{display:grid;grid-template-columns:repeat(6,minmax(118px,1fr));list-style:none;margin:0;padding:6px 0 18px}
-.steps li{position:relative}
-.steps li+li::before{content:"";position:absolute;top:21px;right:calc(50% + 20px);width:calc(100% - 40px);height:1px;background:#34302a}
-.steps li.done+li::before,.steps li.done+li.on::before{background:#8a7444}
-.steps button{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;border:0;background:none;color:#8d8a82;padding:6px 4px;min-height:44px;text-align:center}
-.steps .num{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #3a362e;font:400 16px var(--serif);color:#b7b2a7;background:var(--top);transition:all .2s}
-.steps b{font-size:13px;font-weight:600;line-height:1.25;color:#b7b2a7}
-.steps small{font-size:11px;color:#6f6b63}
-.steps button:hover b{color:#f3efe6}
-.steps .done .num{border-color:#8a7444;color:var(--goldhi)}
-.steps .on .num{background:#cdb07c;border-color:#cdb07c;color:#15130e}
-.steps .on b{color:#f3efe6}.steps .on small{color:var(--goldhi)}
-.steps .n{position:absolute;top:2px;left:calc(50% + 10px);background:#a7392f;color:#fff;border-radius:2px;font-size:11px;font-weight:600;padding:0 6px;line-height:18px}
-.guide{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.guide .in{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:auto;padding-block:14px}
-.who2{display:flex;align-items:center;gap:10px;flex:none}
-.who2 .av{width:38px;height:38px;font-size:15px}
-.who2 span{font-size:12px;color:var(--mute);line-height:1.3}.who2 b{display:block;font-size:14px;color:var(--ink)}
-.hint{flex:1 1 320px;margin:0;font-size:15px;padding-left:20px;border-left:1px solid var(--line)}
-.hint em{font:400 17px var(--serif);letter-spacing:.06em;color:var(--gold);margin-right:10px}
-.gnav{display:flex;gap:8px;flex:none}
-@media(max-width:520px){.logo small,.nl{display:none}}
-@media(max-width:700px){.guide{position:static}.hint{padding-left:0;border-left:0;flex-basis:100%}.gnav{width:100%}.gnav .btn{flex:1}.hdnote{display:none}}
-main{max-width:1240px;margin:auto;padding-block:44px 80px}
-.note{font-size:13px;color:var(--mute)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.head p{margin:10px 0 0;color:var(--mute);max-width:62ch}
-.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:24px;box-shadow:var(--shadow)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:22px}
-.panel h3,.card>h3{margin-bottom:6px}
-label{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;color:var(--mute)}
-.f{margin-bottom:18px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-input,select,textarea{width:100%;font-size:16px;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);transition:border-color .2s,box-shadow .2s}
-input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-shadow:none}
-textarea{min-height:96px;resize:vertical}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:2px;padding:6px 14px;font-size:14px;min-height:38px;transition:all .2s}
-.chip:hover{border-color:var(--gold)}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
-.btn{border:0;background:var(--acc);color:var(--accink);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;min-height:48px;padding:0 26px;border-radius:2px;transition:transform .15s,box-shadow .2s,background .2s}
-.btn:hover:not(:disabled){filter:brightness(1.1)}
-.btn.gold{background:var(--goldhi);color:#15120c}
-.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.alt:hover:not(:disabled){border-color:var(--gold);box-shadow:none}
-.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:none;border:1px solid var(--bad);color:var(--bad)}
-label.btn{text-transform:uppercase;letter-spacing:.08em;font-size:14px;display:inline-flex;align-items:center;margin:0;color:var(--ink)}
-.btn.sm{min-height:40px;padding:0 16px;font-size:12px}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.tag{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;border-radius:2px;padding:3px 10px;background:var(--panel);color:var(--mute);white-space:nowrap}
-.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.acc{background:var(--accbg);color:var(--gold)}
-.ver{display:inline-flex;align-items:center;gap:5px;color:var(--gold);font-weight:700;font-size:13px}
-.av{flex:none;display:grid;place-items:center;border-radius:50%;color:#f1ece2;font:400 19px var(--serif);letter-spacing:.06em;width:52px;height:52px;}
-.av.lg{width:84px;height:84px;font-size:32px}
-.route{background:var(--top2);color:#f3efe6;border-radius:3px;padding:26px;overflow:hidden;box-shadow:inset 0 0 0 6px var(--top2),inset 0 0 0 7px #3a3226;border:1px solid #2a2720}
-.route h3{font-family:var(--serif);font-size:26px;font-weight:400}
-.route svg{width:100%;height:auto;display:block}
-.route .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0;margin-top:18px;border-top:1px solid #ffffff1a}
-.route .meta div{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8d8a82;padding:12px 12px 12px 0;border-bottom:1px solid #ffffff12}
-.route .meta b{display:block;letter-spacing:0;text-transform:none;color:#f3efe6;font-size:15px;font-weight:600;margin-top:2px}
-.route .hl{margin:18px 0 0;color:#b7b2a7}.route .hl b{color:var(--goldhi);font:400 30px var(--serif);margin-right:6px}
-.matches{display:grid;gap:16px}
-.m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:start;transition:border-color .2s,transform .2s}
-.m:hover{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
-.m .who{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.m .who h3{font:400 24px var(--serif)}
-.m .sub{color:var(--mute);font-size:14px;margin-top:2px}
-.refby{font-size:13px;color:var(--mute);margin-top:4px}.refby b{color:var(--gold);font-weight:600}
-.quote{font:400 18px/1.45 var(--serif);margin:10px 0 6px;padding-left:16px;border-left:1px solid var(--gold)}
-.refrow{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;margin-bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:2px}
-.refrow .note{display:block}
-.score{text-align:right}
-.score b{font:400 48px/1 var(--serif);color:var(--ink)}
-.meter{height:1px;background:var(--line);border-radius:0;margin:10px 0 6px;width:130px;margin-left:auto}
-.meter i{display:block;height:100%;background:var(--gold)}
-.m .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.m.dim{opacity:.55}
-@media(max-width:600px){.m{grid-template-columns:auto minmax(0,1fr)}.score{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:12px}.meter{margin:0}}
-.filters{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
-.filters select{width:auto;min-height:40px}
-.tog{display:inline-flex;align-items:center;gap:8px;font-weight:500;margin:0;min-height:44px;color:var(--ink);font-size:14px;text-transform:none;letter-spacing:0;font-size:15px}
-.tog input{width:18px;min-height:18px;height:18px;accent-color:var(--gold)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
-.cal div,.cal button{border:0;border-radius:2px;padding:6px 2px;text-align:center;font-size:13px;background:var(--okbg);color:var(--ok);min-height:40px;font-weight:600}
-.cal .off{background:var(--panel);color:var(--mute);text-decoration:line-through;font-weight:400}
-.cal .trip{outline:2px solid var(--gold);outline-offset:-2px}
-.cal .dow{background:none;color:var(--mute);min-height:0;padding:0;font-weight:500;font-size:12px}
-.chat{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);border:1px solid var(--line);border-radius:3px;overflow:hidden;min-height:540px;background:var(--card);box-shadow:var(--shadow)}
-@media(max-width:760px){.chat{grid-template-columns:minmax(0,1fr)}}
-.list{background:var(--panel);border-right:1px solid var(--line)}
-.list button{display:flex;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:16px;border-left:2px solid transparent}
-.list button.on{background:var(--card);border-left-color:var(--gold)}
-.list .av{width:42px;height:42px;font-size:16px}
-.thread{display:flex;flex-direction:column}
-.thead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center}
-.thead h3{font:400 24px var(--serif)}
-.msgs{flex:1;padding:20px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:420px}
-.bub{max-width:78%;padding:11px 16px;border-radius:3px;background:var(--panel)}
-.bub.me{align-self:flex-end;background:var(--acc);color:var(--accink);border-radius:3px}
-.bub.sys{align-self:center;background:none;color:var(--gold);font:600 11px Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center}
-.bub small{display:block;opacity:.65;font-size:12px;margin-bottom:2px}
-.send{display:flex;gap:10px;padding:14px;border-top:1px solid var(--line)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin-bottom:30px;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:var(--shadow);overflow:hidden}
-.stats div{padding:20px 22px;border-right:1px solid var(--line)}
-.stats div:last-child{border-right:0}
-.stats b{display:block;font:400 54px/1.05 var(--serif)}
-.stats div:nth-child(2) b{color:var(--gold)}
-.stats span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-dialog{border:1px solid var(--line);border-radius:3px;padding:0;width:min(780px,94vw);max-height:90vh;background:var(--bg);color:var(--ink);box-shadow:0 40px 80px -30px rgb(0 0 0/.6)}
-dialog::backdrop{background:rgb(8 9 11/.72)}
-.dl{padding:32px;overflow-y:auto;max-height:90vh}
-.x{float:right;border:1px solid var(--line);background:var(--card);border-radius:2px;width:44px;height:44px;font-size:20px}
-.ph{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
-.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:20px 0;border-top:1px solid var(--line)}
-.kv div{padding:12px 12px 12px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
-.kv b{display:block;letter-spacing:0;text-transform:none;color:var(--ink);font-size:15px;font-weight:600;margin-top:2px}
-.sec{margin-top:26px}.sec h3{margin-bottom:12px}
-.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,8px);background:var(--top);color:#f3efe6;padding:13px 20px;border-radius:2px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;border:1px solid #8a7444;box-shadow:0 20px 40px -20px rgb(0 0 0/.6)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.doc{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.vq{display:grid;gap:18px}
-.empty{padding:48px;text-align:center;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.wrap{max-width:1200px;margin:auto;padding-inline:max(5vw,20px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.lead{font-size:19px;color:var(--mute);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--gold);background:var(--gold);color:#15120c;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;min-height:52px;padding:0 30px;border-radius:2px;cursor:pointer;transition:filter .2s,background .2s,color .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.alt:hover{border-color:var(--gold);filter:none}
+.btn.sm{min-height:42px;padding:0 20px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:progress}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid #1f1d19}
+.bar{display:flex;align-items:center;gap:28px;min-height:76px}
+.logo{display:flex;align-items:baseline;gap:14px;font:400 24px var(--serif);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;margin-right:auto}
+.logo .wm{padding-bottom:4px;border-bottom:1px solid var(--gold)}
+.logo small{font:500 13px Manrope,sans-serif;letter-spacing:.04em;text-transform:none;color:var(--mute)}
+.links{display:flex;gap:28px}
+.links a{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:#b7b2a7}
+.links a:hover{color:var(--ink)}
+@media(max-width:900px){.links{display:none}}
+@media(max-width:480px){.logo small{display:none}.bar .btn{padding:0 14px}}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(80px,13vw,170px) clamp(72px,10vw,130px);border-bottom:1px solid var(--line);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% 40%;height:120%;background:radial-gradient(closest-side,rgba(205,176,124,.10),transparent);pointer-events:none}
+.hero h1{max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{margin-top:28px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,8vw,96px);border-top:1px solid var(--line)}
+.facts div{padding:22px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font:400 26px var(--serif);color:var(--gold);margin-bottom:4px}
+.facts span{font-size:14px;color:var(--mute)}
+@media(max-width:700px){.facts{grid-template-columns:1fr}.facts div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.facts div{padding:18px 0}}
+
+section{padding-block:clamp(72px,10vw,128px);scroll-margin-top:60px}
+section+section{border-top:1px solid var(--line)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+@media(max-width:860px){.shead{grid-template-columns:1fr}}
+
+/* problem */
+.probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.probs article{padding:34px 30px 38px}
+.probs article+article{border-left:1px solid var(--line)}
+.probs .n{font:400 15px var(--serif);letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:26px}
+.probs h3{margin-bottom:12px}
+.probs p{color:var(--mute);font-size:16px}
+@media(max-width:860px){.probs{grid-template-columns:1fr}.probs article+article{border-left:0;border-top:1px solid var(--line)}}
+
+/* referral feature */
+.ref{background:var(--bg2)}
+.refgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+@media(max-width:860px){.refgrid{grid-template-columns:1fr;gap:44px}}
+.ref .lead{margin-top:22px}
+.chain{list-style:none;margin:0;padding:0;border:1px solid var(--line);background:var(--bg)}
+.chain li{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:24px 26px;align-items:start}
+.chain li+li{border-top:1px solid var(--line)}
+.chain .dot{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--golddim);border-radius:50%;font:400 17px var(--serif);color:var(--gold)}
+.chain b{display:block;font-weight:600;margin-bottom:2px}
+.chain span{font-size:15px;color:var(--mute)}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.feats article{background:var(--bg);padding:34px 30px 38px}
+.feats svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:24px}
+.feats h3{font-size:20px;margin-bottom:10px}
+.feats p{color:var(--mute);font-size:16px}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.feats{grid-template-columns:1fr}}
+
+/* audiences */
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.aud article{border:1px solid var(--line);padding:38px 34px}
+.aud .eyebrow{margin-bottom:16px}
+.aud h3{font-size:28px;margin-bottom:20px}
+.aud ul{margin:0;padding:0;list-style:none}
+.aud li{padding:12px 0 12px 26px;border-top:1px solid var(--line);position:relative;color:#d8d3c8;font-size:16px}
+.aud li::before{content:"";position:absolute;left:0;top:23px;width:12px;height:1px;background:var(--gold)}
+@media(max-width:860px){.aud{grid-template-columns:1fr}}
+
+/* demo */
+.demo{background:var(--bg2)}
+.democard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;border:1px solid var(--line);background:var(--bg);padding:clamp(28px,5vw,56px)}
+.democard .lead{margin:18px 0 30px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:16px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:15px;color:#d8d3c8}
+.steps li::before{content:counter(s);font:400 15px var(--serif);color:var(--gold);width:18px;flex:none}
+@media(max-width:860px){.democard{grid-template-columns:1fr;gap:36px}}
+
+/* form */
+.regrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
+@media(max-width:900px){.regrid{grid-template-columns:1fr;gap:40px}}
+.regrid .lead{margin-top:22px}
+.small{font-size:14px;color:var(--mute);margin-top:22px}
+form{border:1px solid var(--line);background:var(--card);padding:clamp(24px,4vw,40px)}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend,label{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:9px;padding:0}
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.role label{margin:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:500;transition:border-color .2s,background .2s}
+.role label:hover{border-color:var(--golddim)}
+.role input{appearance:none;width:16px;height:16px;min-height:0;margin:0;padding:0;border:1px solid var(--line2);border-radius:50%;flex:none;display:grid;place-items:center}
+.role input:checked{border-color:var(--gold)}
+.role input:checked::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.role label:has(input:checked){border-color:var(--gold);background:rgba(205,176,124,.06)}
+.f{margin-bottom:20px}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+input,select,textarea{width:100%;font-size:16px;min-height:50px;padding:11px 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);transition:border-color .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--golddim)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:13px;color:var(--dim);margin-top:7px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);margin:6px 0 26px;letter-spacing:0;text-transform:none;font-weight:400;cursor:pointer}
+.consent input{width:18px;height:18px;min-height:0;flex:none;margin-top:3px;accent-color:var(--gold)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status{margin-top:18px;font-size:15px}
+.status.bad{color:var(--bad)}
+.done{text-align:center;padding:30px 10px}
+.done .mark{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 22px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font:400 24px var(--serif)}
+.done h3{font-size:30px;margin-bottom:12px}
+.done p{color:var(--mute)}
+
+footer{border-top:1px solid var(--line);padding-block:44px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:18px 32px;flex-wrap:wrap;align-items:center}
+footer .logo{font-size:18px;margin-right:auto}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="pad">
-  <div class="bar">
-    <div class="logo"><span class="wm">Visota</span><small>Air Talent</small></div>
-    <span class="hdnote">Interactive demo · all names and rates are sample data</span>
-    <button class="reset" id="reset">Restart demo</button>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./" aria-label="Visota Air Talent home"><span class="wm">Visota</span><small>Air Talent</small></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#problem">Why Visota</a>
+      <a href="#features">Features</a>
+      <a href="#demo">Demo</a>
+    </nav>
+    <a class="btn sm" href="#register">Register interest</a>
   </div>
 </header>
-<nav class="pad" aria-label="Demo steps"><div class="in"><ol class="steps" id="nav"></ol></div></nav>
-<div class="guide pad"><div class="in" id="guide"></div></div>
-<main class="pad" id="app"><p>Loading the demo…</p></main>
-<dialog id="dlg"><div class="dl" id="dlgc"></div></dialog>
-<div class="toast" id="toast" role="status"></div>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Private aviation cabin crew</p>
+    <h1>Vetted crew, <em>by referral only.</em></h1>
+    <p class="lead">Visota Air Talent connects private jet owners, charter operators and management companies with freelance flight attendants. Every crew member is referred by someone already trusted on the platform, and every certificate is checked before their profile goes live.</p>
+    <div class="ctas">
+      <a class="btn" href="#register">Register your interest</a>
+      <a class="btn alt" href="demo/">Try the demo</a>
+    </div>
+    <div class="facts">
+      <div><b>Referral only</b><span>No open sign-ups. Each crew profile shows who vouched for them.</span></div>
+      <div><b>Verified</b><span>Training and certificates checked by hand, with expiry dates tracked.</span></div>
+      <div><b>Direct</b><span>Clients book crew directly. No agency in the middle.</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="eyebrow">The problem</p><h2>Crewing a private flight still runs on WhatsApp and word of mouth.</h2></div>
+      <p class="lead">When a trip comes in, operators work through group chats, agencies and personal contacts to find someone qualified and free. Good freelance crew, meanwhile, depend on being remembered.</p>
+    </div>
+    <div class="probs">
+      <article><span class="n">I</span><h3>Slow to book</h3><p>There is no single place to see who is available, where they are based and which aircraft they know. Short-notice cover means hours on the phone.</p></article>
+      <article><span class="n">II</span><h3>Hard to trust</h3><p>Clients can't easily confirm that safety, first aid and security training is current. Checks happen by email, if at all.</p></article>
+      <article><span class="n">III</span><h3>Hard to be found</h3><p>Experienced crew rely on a handful of contacts for work. A strong record and a full set of certificates don't travel with them.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="ref" id="referral">
+  <div class="wrap refgrid">
+    <div>
+      <p class="eyebrow">Referral-only crew</p>
+      <h2>Every flight attendant is vouched for by name.</h2>
+      <p class="lead">Nobody can simply sign up as crew. A verified crew member or client has to refer them first. Our team then checks their documents before the profile goes live, so clients only ever see people who are both recommended and verified.</p>
+    </div>
+    <ol class="chain">
+      <li><span class="dot">1</span><div><b>Referred</b><span>A verified member sends a private invite link to a colleague they've flown with.</span></div></li>
+      <li><span class="dot">2</span><div><b>Vetted</b><span>The new crew member uploads their training records and certificates. We check each one by hand.</span></div></li>
+      <li><span class="dot">3</span><div><b>Live</b><span>Their profile goes live with a verified badge and the name of the person who referred them.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="shead">
+      <div><p class="eyebrow">How it works</p><h2>Everything needed to crew a trip, in one place.</h2></div>
+      <p class="lead">Built for how private aviation actually books cabin crew: per trip, often at short notice, with requirements that change by aircraft and client.</p>
+    </div>
+    <div class="feats">
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="10" cy="9" r="4"/><circle cx="20" cy="13" r="3"/><path d="M3 24c0-4 3-7 7-7s7 3 7 7M17 24c0-3 1.5-5 4-5s4 2 4 5"/></svg>
+        <h3>Referral-only crew</h3><p>Crew join through a named referral and a manual document check. Each profile shows who referred them.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 3h12l5 5v17H6z"/><path d="M18 3v5h5M10 15l3 3 6-6"/></svg>
+        <h3>Verified certificates</h3><p>Training and certificates are stored with expiry dates. Crew get reminders before anything lapses.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 18l22-8-4 13-6-5-5 4v-6z"/></svg>
+        <h3>Trip posts</h3><p>Clients post dates, route or base, aircraft type, crew needed, requirements and day rate in a couple of minutes.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 7h20M4 14h14M4 21h8"/><circle cx="21" cy="20" r="3"/><path d="M23 22l3 3"/></svg>
+        <h3>Ranked matches</h3><p>Crew are ranked for each trip by aircraft type, certificates valid through the dates, languages, availability, base and rate.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="5" width="22" height="20"/><path d="M3 11h22M9 3v4M19 3v4M8 16h3M14 16h3M8 20h3"/></svg>
+        <h3>Availability</h3><p>Crew mark the days they can't fly, so clients only see people who are actually free for the trip.</p>
+      </article>
+      <article>
+        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 5h20v14H12l-6 5v-5H4z"/><path d="M9 11h10M9 14h6"/></svg>
+        <h3>Booking and chat</h3><p>Send a booking request, get an accept or decline, and agree the details in a chat for each booking.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="who">
+  <div class="wrap aud">
+    <article>
+      <p class="eyebrow">For clients</p>
+      <h3>Crew you can put in front of your principal.</h3>
+      <ul>
+        <li>Find qualified, available crew for a single trip, a rotation or short-notice cover</li>
+        <li>See current certificates and who referred each person</li>
+        <li>Book directly and keep every conversation in one place</li>
+      </ul>
+    </article>
+    <article>
+      <p class="eyebrow">For flight attendants</p>
+      <h3>Be found for the work you're qualified for.</h3>
+      <ul>
+        <li>One verified profile that shows your aircraft, languages and training</li>
+        <li>Booking requests from vetted private clients, on your terms</li>
+        <li>Reminders before a certificate expires, and the chance to refer colleagues you trust</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap">
+    <div class="democard">
+      <div>
+        <p class="eyebrow">See it in action</p>
+        <h2>Walk through the platform.</h2>
+        <p class="lead">A clickable preview of Visota Air Talent, as the client, the flight attendant and our vetting team. All names and rates are sample data.</p>
+        <a class="btn" href="demo/">Open the demo</a>
+      </div>
+      <ol class="steps">
+        <li>Post a trip as a client</li>
+        <li>See crew ranked for the trip</li>
+        <li>Open a verified profile and send a booking request</li>
+        <li>Accept the booking as the flight attendant</li>
+        <li>Refer a colleague you trust</li>
+        <li>Check documents and approve new crew</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap regrid">
+    <div>
+      <p class="eyebrow">Early access</p>
+      <h2>Register your interest.</h2>
+      <p class="lead">We're opening to a small group of clients and founding crew first. Leave your details and we'll be in touch as places open.</p>
+      <p class="small">Flight attendants: crew membership is referral only. If someone has already offered to refer you, tell us who. If not, register anyway and we'll let you know how to get referred.</p>
+    </div>
+
+    <form id="regform" novalidate>
+      <div id="fields">
+        <fieldset>
+          <legend>I am</legend>
+          <div class="role">
+            <label><input type="radio" name="role" value="Client" required> Booking crew (client)</label>
+            <label><input type="radio" name="role" value="Flight attendant"> A flight attendant</label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="row">
+          <div class="f" id="orgf"><label for="org">Company</label><input id="org" name="company" autocomplete="organization"></div>
+          <div class="f"><label for="base">Base or region</label><input id="base" name="base" placeholder="e.g. London, Geneva"></div>
+        </div>
+        <div class="f" id="reff" hidden><label for="ref">Referred by (optional)</label><input id="ref" name="referred_by" placeholder="Name of the person who'd vouch for you"></div>
+        <div class="f"><label for="msg">Anything else (optional)</label><textarea id="msg" name="message" placeholder="Aircraft types, typical trips, what you'd need from the platform"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input id="hp" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" value="yes" required> I agree that Visota can store these details and email me about Visota Air Talent. I can ask for them to be deleted at any time.</label>
+        <button class="btn" type="submit" id="send">Register interest</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="done" id="done" hidden>
+        <div class="mark" aria-hidden="true">✓</div>
+        <h3>Thank you.</h3>
+        <p>You're on the list. We'll be in touch as places open.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="./"><span class="wm">Visota</span></a>
+    <a href="demo/">Demo</a>
+    <a href="#register">Register interest</a>
+    <span>© 2026 Visota</span>
+  </div>
+</footer>
 
 <script>
-{
-const AP={FAB:['Farnborough','London'],LTN:['London Luton','London'],BQH:['Biggin Hill','London'],GVA:['Geneva','Geneva'],NCE:['Nice','Nice'],LBG:['Paris Le Bourget','Paris'],ZRH:['Zurich','Zurich'],IBZ:['Ibiza','Ibiza'],OLB:['Olbia','Olbia']};
-const TYPES=['Global 6000','Global 7500','Gulfstream G650','Falcon 7X','Falcon 8X','Challenger 350','Phenom 300','Citation Latitude','Airbus ACJ319','Boeing BBJ'];
-const CERTS=['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3','Security awareness','Fire and smoke training','Water survival'];
-const LANGS=['English','French','Italian','German','Spanish','Arabic','Russian','Portuguese','Polish'];
-const COLORS=['#1f3a33','#5a2a2e','#2b3447','#4a3b2a','#38404a','#23403f','#4b2f45','#3b3a36','#5c4126','#2f3d2a'];
-const std=(y1,y2,y3,y4,y5,y6)=>[['EASA cabin crew attestation','EASA / national authority',y1],['Aviation first aid','Approved training organisation',y2],['Food hygiene level 3','Food safety awarding body',y3],['Security awareness','Operator security programme',y4],['Fire and smoke training','Approved training organisation',y5],['Water survival','Approved training organisation',y6]];
-const SEED_CREW=[
- {id:'c1',ref:{by:'founding'},name:'Sophie Laurent',base:'FAB',langs:['English','French','Italian'],years:9,types:['Global 6000','Global 7500','Falcon 7X'],rate:450,status:'live',
-  about:'Former long-haul first class crew, nine years in VVIP business aviation. Known for silver service, fine wine and discreet family travel.',
-  certs:[...std('2029-03-01','2027-09-14','2028-05-02','2027-11-30','2027-06-20','2027-06-20'),['SEP Global 6000','Operator training',  '2027-08-31'],['SEP Falcon 7X','Operator training','2027-04-30']],off:[['2027-01-20','2027-01-24']]},
- {id:'c2',ref:{by:'founding'},name:'Amira Haddad',base:'LTN',langs:['English','Arabic','French'],years:12,types:['Gulfstream G650','Global 6000','Airbus ACJ319'],rate:520,status:'live',
-  about:'Twelve years on heads-of-state and Gulf family charters. Calm under pressure, strong on long-range catering planning.',
-  certs:[...std('2028-10-01','2027-05-03','2027-12-12','2027-07-01','2027-03-15','2027-03-15'),['SEP Global 6000','Operator training','2027-01-10'],['SEP Gulfstream G650','Operator training','2027-10-10']],off:[]},
- {id:'c3',ref:{by:'c2',note:'Jonas covered my Zurich ski shuttles two winters running. Calm, quick and very discreet.'},name:'Jonas Weber',base:'ZRH',langs:['German','English'],years:6,types:['Challenger 350','Falcon 7X'],rate:380,status:'live',
-  about:'Swiss-based, ex-Lufthansa. Short notice specialist for ski season shuttles.',
-  certs:[...std('2028-01-01','2027-04-11','2027-08-08','2027-05-01','2027-02-01','2027-02-01'),['SEP Challenger 350','Operator training','2027-07-07']],off:[]},
- {id:'c4',ref:{by:'c1',note:'Elena and I flew Nice rotations together for three summers. Owners ask for her by name.'},name:'Elena Rossi',base:'NCE',langs:['Italian','English','French'],years:8,types:['Global 6000','Falcon 8X'],rate:430,status:'live',
-  about:'Riviera based, regular on summer Mediterranean rotations and yacht owner flights.',
-  certs:[...std('2028-06-01','2027-06-30','2027-10-01','2027-09-01','2027-05-05','2027-05-05'),['SEP Global 6000','Operator training','2027-09-30']],off:[['2027-01-08','2027-01-11']]},
- {id:'c5',ref:{by:'c7',note:'Chloe ran the cabin on a light jet tour I joined. Organised, warm and genuinely good with wine.'},name:'Chloe Bennett',base:'BQH',langs:['English','Spanish'],years:4,types:['Phenom 300','Citation Latitude','Challenger 350'],rate:320,status:'live',
-  about:'Light and midsize jet specialist, also holds a WSET level 2 in wine.',
-  certs:[...std('2028-02-01','2027-03-03','2027-04-04','2027-02-02','2027-01-30','2027-01-30'),['SEP Challenger 350','Operator training','2027-06-06']],off:[]},
- {id:'c6',ref:{by:'founding'},name:'Marta Kowalska',base:'GVA',langs:['Polish','English','Russian','French'],years:10,types:['Boeing BBJ','Airbus ACJ319','Gulfstream G650'],rate:500,status:'live',
-  about:'Bizliner lead cabin attendant, used to running a three-person cabin team.',
-  certs:[...std('2028-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01'),['SEP Boeing BBJ','Operator training','2027-12-01'],['SEP Gulfstream G650','Operator training','2027-05-01']],off:[]},
- {id:'c7',ref:{by:'c1',note:'Thomas and I crewed a Global 6000 tour of the Gulf. His pastry is famous with principals.'},name:'Thomas Dubois',base:'LBG',langs:['French','English'],years:7,types:['Falcon 7X','Falcon 8X','Global 6000'],rate:410,status:'live',
-  about:'Paris based, ex-Air France La Première. Trained pastry chef.',
-  certs:[...std('2028-04-01','2027-10-10','2027-10-10','2027-10-10','2027-04-04','2027-04-04'),['SEP Global 6000','Operator training','2027-06-15'],['SEP Falcon 7X','Operator training','2027-06-15']],off:[]},
- {id:'c8',ref:{by:'c2',note:'Isabel worked alongside me at a fractional operator for four years. I would put her on any of my trips.'},name:'Isabel Costa',base:'LTN',langs:['Portuguese','English','Spanish'],years:5,types:['Global 6000','Gulfstream G650'],rate:400,status:'pending',applied:'3 days ago',
-  about:'Moving from a fractional operator to freelance. Looking for Global and Gulfstream work.',
-  certs:[...std('2028-11-01','2027-07-07','2027-09-09','2027-07-07','2027-02-20','2026-11-30'),['SEP Global 6000','Operator training','2027-05-31']],off:[]},
- {id:'c9',ref:{by:'c6',note:'Nadia and I shared a BBJ cabin on several long range trips. One of the best I have worked with.'},name:'Nadia Petrova',base:'GVA',langs:['Russian','English','French'],years:11,types:['Gulfstream G650','Global 7500'],rate:490,status:'pending',applied:'yesterday',
-  about:'Ultra long range specialist, eleven years with a Geneva management company.',
-  certs:[...std('2029-01-01','2027-12-01','2028-01-01','2027-12-01','2027-09-01','2027-09-01'),['SEP Gulfstream G650','Operator training','2027-11-01']],off:[]},
- {id:'c10',ref:{by:'c8',note:'Liam was my junior on midsize jets. Ready for large cabin with the right mentoring.'},name:'Liam O\'Connor',base:'FAB',langs:['English'],years:3,types:['Citation Latitude'],rate:300,status:'pending',applied:'today',
-  about:'Three years on midsize jets, keen to step up to large cabin.',
-  certs:[...std('2028-09-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01')],off:[]}
-];
-const SEED_JOB={from:'FAB',to:'NCE',start:'2027-01-09',end:'2027-01-12',type:'Global 6000',crew:1,langs:['French'],certs:['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3'],rate:475,notes:'Family of four, two children. Owner prefers Mediterranean menus and a quiet, discreet service.'};
-const SEED_BOOK=[
- {id:'b1',crew:'c7',client:'Altair Jet Management',from:'LBG',to:'GVA',start:'2026-12-21',end:'2026-12-22',type:'Falcon 7X',rate:410,status:'confirmed',
-  msgs:[['client','Hi Thomas, are you free for a Le Bourget to Geneva on the 21st, back on the 22nd?'],['crew','Yes, available. Any dietary notes for the passengers?'],['client','One vegetarian, one nut allergy. Catering is from the usual Le Bourget caterer.'],['crew','Perfect, I will confirm the order the day before and check the allergy labels on delivery.'],['sys','Booking confirmed. Rate and contract agreed off-platform.']]},
- {id:'b2',crew:'c1',client:'Kestrel Charter',from:'LTN',to:'IBZ',start:'2027-02-03',end:'2027-02-05',type:'Global 7500',rate:470,status:'pending',
-  msgs:[['client','Hello Sophie, we have a Luton to Ibiza on a Global 7500, 3 to 5 Feb, eight passengers. Would you be available?']]}
-];
-const fresh=()=>({role:'client',view:'post',job:JSON.parse(JSON.stringify(SEED_JOB)),crew:JSON.parse(JSON.stringify(SEED_CREW)),book:JSON.parse(JSON.stringify(SEED_BOOK)),me:'c1',sel:null,invites:[],f:{avail:false,ver:true,sort:'score'},reasons:{}});
-let S;
-const h=self.claude?.hot;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const fmt=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
-const fmtS=s=>D(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
-const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
-const ini=n=>n.split(' ').map(w=>w[0]).join('').slice(0,2);
-const col=id=>COLORS[(parseInt(id.slice(1))-1)%COLORS.length];
-const av=(c,cls='')=>`<span class="av ${cls}" style="background:${col(c.id)}" aria-hidden="true">${ini(c.name)}</span>`;
-const byId=id=>S.crew.find(c=>c.id===id);
-const city=code=>AP[code][1];
-const tick='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 2h3v3l2 3-2 3v3h-3l-2 2-2-2H3v-3L1 8l2-3V2h3z" fill="currentColor"/><path d="M5 8l2 2 4-4" style="stroke:var(--card)" stroke-width="1.8" fill="none"/></svg>';
-const REF_CAP=3;
-const refOk=c=>c.ref?.by==='founding'||byId(c.ref?.by)?.status==='live';
-const refBy=c=>c.ref?.by==='founding'?'<div class="refby">Founding crew, <b>vetted in person by Visota</b></div>':c.ref?`<div class="refby">Referred by <b>${esc(byId(c.ref.by).name)}</b>${byId(c.ref.by).status==='live'?', verified crew':', not yet verified'}</div>`:'';
-const referred=id=>S.crew.filter(c=>c.ref?.by===id);
-const verified=c=>c.status==='live'?`<span class="ver">${tick} Verified</span>`:'';
-function save(){try{h?.snapshot(()=>S)}catch(e){}}
-function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+// Where sign-ups are sent. Set this to the form service's endpoint
+// (for example https://formspree.io/f/xxxxxxxx). While it is empty the form
+// validates but does not submit, and says registration opens soon.
+const FORM_ENDPOINT = "";
 
-/* availability and certificates */
-const isOff=(c,d)=>c.off.some(([a,b])=>d>=a&&d<=b);
-const availFor=(c,a,b)=>{for(let d=D(a);d<=D(b);d.setDate(d.getDate()+1))if(isOff(c,iso(d)))return false;return true};
-const cert=(c,n)=>c.certs.find(x=>x[0]===n);
-function certState(exp,until){
-  const t=iso(today());
-  if(exp<t)return['bad','Expired'];
-  if(until&&exp<until)return['bad','Expires before trip ends'];
-  if(days(t,exp)<=60)return['warn','Expires soon'];
-  return['ok','Valid'];
-}
+const form = document.getElementById("regform");
+const status = document.getElementById("status");
+const send = document.getElementById("send");
 
-/* matching: transparent points out of 100 */
-function score(c,j){
-  const r=[];let s=0;
-  const type=c.types.includes(j.type);r.push([type,`Flies ${j.type}`,25]);if(type)s+=25;
-  const sep=cert(c,'SEP '+j.type);const sepOk=sep&&sep[2]>=j.end;
-  r.push([sepOk,sep?(sepOk?`SEP ${j.type} valid`:`SEP ${j.type} expires ${fmtS(sep[2])}`):`No SEP ${j.type}`,15]);if(sepOk)s+=15;
-  const need=j.certs.length;let got=0;
-  j.certs.forEach(n=>{const x=cert(c,n);const ok=x&&x[2]>=j.end;if(ok)got++;else r.push([false,x?`${n} expires ${fmtS(x[2])}`:`Missing ${n}`,0])});
-  s+=need?Math.round(25*got/need):25;if(got===need)r.push([true,'All required certificates valid',25]);
-  const lg=j.langs.filter(l=>c.langs.includes(l));
-  if(j.langs.length){r.push([lg.length===j.langs.length,lg.length===j.langs.length?`Speaks ${j.langs.join(', ')}`:`Missing ${j.langs.filter(l=>!c.langs.includes(l)).join(', ')}`,15]);s+=Math.round(15*lg.length/j.langs.length)}else s+=15;
-  const av=availFor(c,j.start,j.end);r.push([av,av?'Available all trip dates':'Unavailable on trip dates',15]);if(av)s+=15;
-  const near=c.base===j.from?2:city(c.base)===city(j.from)?1:0;
-  r.push([near>0,near===2?`Based at ${j.from}`:near===1?`Based nearby (${c.base})`:`Based in ${city(c.base)}`,5]);s+=near?5:0;
-  if(c.rate>j.rate){r.push([false,`Rate £${c.rate} above budget`,0]);s-=10}
-  return{s:Math.max(0,Math.min(100,s)),r,av};
-}
-
-/* ---------- views ---------- */
-const STEPS=[
- ['post','Post a trip','client',()=>'A charter operator needs a cabin attendant. Adjust the trip if you like, then press <b>Find matching crew</b>.'],
- ['matches','See matched crew','client',()=>'Crew are ranked by how well they fit, with the reasons shown. Open a profile, then press <b>Request booking</b>.'],
- ['bookings','Message the crew','client',()=>'Every booking has its own chat. Send a message and the crew member replies.'],
- ['requests','Crew accepts','crew',()=>`Now see it from ${esc(byId(S.me).name.split(' ')[0])}'s side. Press <b>Accept</b> to confirm the booking.`],
- ['profile','Crew profile','crew',()=>'The crew member keeps certificates and availability up to date, and can refer colleagues they have flown with. Tap calendar days to mark them unavailable.'],
- ['vetting','Team vets crew','admin',()=>'Nobody goes live without a referral from verified crew and checked documents. Tick each document for an applicant, then press <b>Approve and publish</b>.']];
-const ROLE_OF=v=>STEPS.find(x=>x[0]===v)[2];
-const ROLE_NAME={client:'Client',crew:'Crew',admin:'Visota team'};
-
-function routeSvg(j){
-  return `<svg viewBox="0 0 400 120" role="img" aria-label="Route ${j.from} to ${j.to}">
-  <path d="M40 92 Q200 -10 360 92" fill="none" stroke="#cdb07c" stroke-width="1.2" stroke-dasharray="2 6" stroke-linecap="round"/>
-  <circle cx="40" cy="92" r="9" fill="none" stroke="#8a7444"/><circle cx="40" cy="92" r="4" fill="#cdb07c"/><circle cx="360" cy="92" r="9" fill="none" stroke="#e3d3ae"/><circle cx="360" cy="92" r="4" fill="#e3d3ae"/>
-  <g transform="translate(200 40) rotate(8)"><path d="M-22 0 L18 -3 Q26 0 18 3 L-22 0Z M-4 -1 L-14 -16 L-8 -16 L6 -1Z M-4 1 L-14 16 L-8 16 L6 1Z M-20 0 L-26 -8 L-22 -8 L-14 0Z" fill="#f3efe6"/></g>
-  <text x="40" y="116" fill="#f3efe6" font-size="22" font-weight="400" letter-spacing="2" text-anchor="middle" font-family="Marcellus,Georgia,serif">${j.from}</text>
-  <text x="360" y="116" fill="#f3efe6" font-size="22" font-weight="400" letter-spacing="2" text-anchor="middle" font-family="Marcellus,Georgia,serif">${j.to}</text></svg>`;
-}
-function routeCard(j,extra=''){
-  return `<div class="route">${routeSvg(j)}
-  <div class="meta"><div>From<b>${AP[j.from][0]}</b></div><div>To<b>${AP[j.to][0]}</b></div><div>Dates<b>${fmtS(j.start)} to ${fmtS(j.end)}</b></div><div>Aircraft<b>${j.type}</b></div><div>Day rate<b>up to £${j.rate}</b></div><div>Crew<b>${j.crew} cabin attendant${j.crew>1?'s':''}</b></div></div>${extra}</div>`;
-}
-const opt=(arr,v,lab=x=>x)=>arr.map(x=>`<option value="${x}" ${x===v?'selected':''}>${lab(x)}</option>`).join('');
-const chipSet=(id,all,on)=>`<div class="chips" id="${id}">${all.map(x=>`<button type="button" class="chip" data-v="${x}" aria-pressed="${on.includes(x)}">${x}</button>`).join('')}</div>`;
-
-function vPost(){
-  const j=S.job;const live=S.crew.filter(c=>c.status==='live');
-  const n=live.filter(c=>score(c,j).s>=70).length;
-  return `<div class="head"><div><h1>Post a trip</h1><p>Tell us the route, dates and aircraft. Crew are matched on type experience, valid certificates, languages and availability.</p></div></div>
-  <div class="grid2"><form class="card" id="jobf">
-   <div class="row"><div class="f"><label for="j-from">From</label><select id="j-from">${opt(Object.keys(AP),j.from,k=>`${AP[k][0]} (${k})`)}</select></div>
-   <div class="f"><label for="j-to">To</label><select id="j-to">${opt(Object.keys(AP),j.to,k=>`${AP[k][0]} (${k})`)}</select></div></div>
-   <div class="row"><div class="f"><label for="j-start">Start</label><input type="date" id="j-start" value="${j.start}"></div>
-   <div class="f"><label for="j-end">End</label><input type="date" id="j-end" value="${j.end}"></div></div>
-   <div class="row"><div class="f"><label for="j-type">Aircraft type</label><select id="j-type">${opt(TYPES,j.type)}</select></div>
-   <div class="f"><label for="j-crew">Crew needed</label><select id="j-crew">${opt([1,2,3],j.crew)}</select></div>
-   <div class="f"><label for="j-rate">Max day rate (£)</label><input type="number" id="j-rate" min="100" step="5" value="${j.rate}"></div></div>
-   <div class="f"><label>Languages wanted</label>${chipSet('j-langs',LANGS,j.langs)}</div>
-   <div class="f"><label>Required certificates</label>${chipSet('j-certs',CERTS,j.certs)}<p class="note">A valid SEP for the aircraft type is always checked.</p></div>
-   <div class="f"><label for="j-notes">Notes for crew</label><textarea id="j-notes">${esc(j.notes)}</textarea></div>
-   <button class="btn gold" type="submit">Find matching crew</button>
-  </form>
-  <div>${routeCard(j,`<p class="hl"><b>${n}</b> verified crew are a strong match right now.</p>`)}
-  <div class="panel" style="margin-top:16px"><h3>How it works for clients</h3><p class="note" style="font-size:15px">Crew join by invitation only: each one is referred by a verified crew member who has flown with them, then checked by our team before going live. You see certificate expiry dates against your trip, send a booking request, and agree the contract directly. Payment stays off-platform in this first version.</p></div></div></div>`;
-}
-
-function vMatches(){
-  const j=S.job;
-  let L=S.crew.filter(c=>c.status==='live'||(!S.f.ver&&c.status==='pending')).map(c=>({c,...score(c,j)}));
-  if(S.f.avail)L=L.filter(x=>x.av);
-  L.sort(S.f.sort==='rate'?(a,b)=>a.c.rate-b.c.rate:(a,b)=>(b.av-a.av)||(b.s-a.s));
-  const sent=id=>S.book.find(b=>b.crew===id&&b.from===j.from&&b.start===j.start);
-  return `<div class="head"><div><h1>Matched crew</h1><p>${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}. Ranked by fit, with the reasons shown.</p></div><button class="btn alt sm" data-go="post">Edit trip</button></div>
-  <div class="filters"><label class="tog"><input type="checkbox" id="f-avail" ${S.f.avail?'checked':''}> Available only</label>
-  <label class="tog"><input type="checkbox" id="f-ver" ${S.f.ver?'checked':''}> Verified only</label>
-  <label for="f-sort" class="tog">Sort <select id="f-sort"><option value="score" ${S.f.sort==='score'?'selected':''}>Best match</option><option value="rate" ${S.f.sort==='rate'?'selected':''}>Lowest rate</option></select></label></div>
-  <div class="matches">${L.map(({c,s,r,av:ok})=>{const b=sent(c.id);return `<div class="card m ${ok?'':'dim'}">${av(c)}
-   <div><div class="who"><h3>${esc(c.name)}</h3>${verified(c)}${c.status==='pending'?'<span class="tag warn">Not yet vetted</span>':''}</div>
-   <div class="sub">${AP[c.base][0]} · ${c.years} yrs · ${c.langs.join(', ')} · £${c.rate}/day</div>${refBy(c)}
-   <div class="chips" style="margin-top:10px">${r.map(([g,t])=>`<span class="tag ${g?'ok':'bad'}">${g?'✓':'✕'} ${t}</span>`).join('')}</div>
-   <div class="acts"><button class="btn alt sm" data-prof="${c.id}">View profile</button>${b?`<span class="tag acc">Request ${b.status}</span>`:`<button class="btn sm" data-req="${c.id}" ${ok?'':'disabled'}>Request booking</button>`}</div></div>
-   <div class="score"><b>${s}%</b><div class="meter"><i style="width:${s}%"></i></div><span class="note">match</span></div></div>`}).join('')||'<div class="empty">No crew match these filters.</div>'}</div>`;
-}
-
-function calStrip(c,a,b,edit){
-  const st=D(a);st.setDate(st.getDate()-((st.getDay()+6)%7)-7);
-  let out=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
-  for(let i=0;i<28;i++){const d=new Date(st);d.setDate(st.getDate()+i);const s=iso(d);const off=isOff(c,s);const tr=s>=a&&s<=b;
-   const lab=`${fmtS(s)}${off?', unavailable':', available'}`;
-   out+=edit?`<button type="button" class="${off?'off':''} ${tr?'trip':''}" data-day="${s}" aria-label="${lab}">${d.getDate()}</button>`:`<div class="${off?'off':''} ${tr?'trip':''}" title="${lab}">${d.getDate()}</div>`}
-  return `<div class="cal">${out}</div><p class="note">Green is available, struck through is unavailable${a?', outlined days are the trip':''}.</p>`;
-}
-function profileBody(c,ctx){
-  const until=ctx==='client'?S.job.end:null;
-  return `<div class="ph">${av(c,'lg')}<div><h2>${esc(c.name)}</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${verified(c)}${c.status==='pending'?'<span class="tag warn">Awaiting vetting</span>':''}<span class="tag">Freelance cabin attendant</span></div></div></div>
-  <p style="margin:0">${esc(c.about)}</p>
-  <div class="kv"><div>Base<b>${AP[c.base][0]} (${c.base})</b></div><div>Experience<b>${c.years} years</b></div><div>Languages<b>${c.langs.join(', ')}</b></div><div>Day rate<b>£${c.rate}</b></div></div>
-  <div class="sec"><h3>Referral</h3>${c.ref?.by==='founding'?'<p class="note" style="font-size:15px;margin:0">Founding crew member, interviewed and vetted in person by the Visota team.</p>':`<p class="quote">${esc(c.ref.note)}</p><p class="note" style="margin:0">${esc(byId(c.ref.by).name)}, ${byId(c.ref.by).status==='live'?'verified Visota crew':'not yet verified'}</p>`}</div>
-  <div class="sec"><h3>Aircraft types</h3><div class="chips">${c.types.map(t=>`<span class="tag acc">${t}</span>`).join('')}</div></div>
-  <div class="sec"><h3>Qualifications and certificates</h3><div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>Issued by</th><th>Expires</th><th>Status</th></tr></thead><tbody>
-  ${c.certs.map(([n,i,e])=>{const [k,t]=certState(e,until);return `<tr><td>${n}</td><td>${i}</td><td>${fmt(e)}</td><td><span class="tag ${k}">${t}</span></td></tr>`}).join('')}</tbody></table></div>
-  ${c.status==='live'?'<p class="note">Documents checked by the Visota team. Expiry dates are watched and the crew member is reminded 60 days before.</p>':''}</div>
-  <div class="sec"><h3>Availability</h3>${calStrip(c,ctx==='client'?S.job.start:iso(today()),ctx==='client'?S.job.end:'',ctx==='crew')}</div>`;
-}
-function openProfile(id){
-  const c=byId(id);const sc=score(c,S.job);
-  document.getElementById('dlgc').innerHTML=`<button class="x" data-close aria-label="Close">×</button>${profileBody(c,'client')}
-  <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button class="btn" data-req="${c.id}" ${sc.av?'':'disabled'}>Request booking</button><button class="btn alt" data-close>Close</button></div>`;
-  document.getElementById('dlg').showModal();
-}
-function openRequest(id){
-  const c=byId(id);const j=S.job;
-  document.getElementById('dlgc').innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>Request ${esc(c.name.split(' ')[0])}</h2>
-  <p class="note" style="font-size:15px">${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}, £${Math.min(c.rate,j.rate)} per day.</p>
-  <form id="reqf"><div class="f"><label for="req-msg">Message</label><textarea id="req-msg">Hi ${esc(c.name.split(' ')[0])}, we have a ${j.type} trip from ${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}. ${esc(j.notes)} Would you be available?</textarea></div>
-  <button class="btn" type="submit" data-for="${c.id}">Send booking request</button></form>`;
-  const d=document.getElementById('dlg');if(!d.open)d.showModal();
-}
-
-function chatView(list,side){
-  if(!list.length)return '<div class="empty">No bookings yet. Post a trip and request crew to start one.</div>';
-  if(!list.some(b=>b.id===S.sel))S.sel=list[0].id;
-  const b=list.find(x=>x.id===S.sel);const c=byId(b.crew);
-  const other=x=>side==='client'?esc(byId(x.crew).name):esc(x.client);
-  const st={pending:'warn',confirmed:'ok',declined:'bad'};
-  return `<div class="chat"><div class="list">${list.map(x=>`<button data-sel="${x.id}" class="${x.id===S.sel?'on':''}">${side==='client'?av(byId(x.crew)):`<span class="av" style="background:#2b3447;width:42px;height:42px;font-size:16px">${ini(x.client)}</span>`}
-   <span><b>${other(x)}</b><br><span class="note">${x.from} to ${x.to} · ${fmtS(x.start)}</span><br><span class="tag ${st[x.status]}">${x.status}</span></span></button>`).join('')}</div>
-  <div class="thread"><div class="thead"><div><h3>${other(b)}</h3><span class="note">${AP[b.from][0]} to ${AP[b.to][0]} · ${fmtS(b.start)} to ${fmtS(b.end)} · ${b.type} · £${b.rate}/day</span></div>
-   ${side==='crew'&&b.status==='pending'?`<div style="display:flex;gap:8px"><button class="btn ok sm" data-acc="${b.id}">Accept</button><button class="btn bad sm" data-dec="${b.id}">Decline</button></div>`:`<span class="tag ${st[b.status]}">${b.status==='pending'?'Waiting for crew':b.status}</span>`}</div>
-   <div class="msgs" id="msgs">${b.msgs.map(([w,t])=>w==='sys'?`<div class="bub sys">${esc(t)}</div>`:`<div class="bub ${w===side?'me':''}"><small>${w==='client'?esc(b.client):esc(c.name)}</small>${esc(t)}</div>`).join('')}</div>
-   <form class="send" id="sendf"><label for="msg-in" class="note" hidden>Message</label><input id="msg-in" placeholder="Write a message" autocomplete="off"><button class="btn sm">Send</button></form></div></div>`;
-}
-const MYCLIENT='Altair Jet Management';
-function vBookings(){
-  const L=S.book.filter(b=>b.client===MYCLIENT);
-  return `<div class="head"><div><h1>Bookings and messages</h1><p>Signed in as ${MYCLIENT}. Each booking has its own chat with the crew member.</p></div></div>${chatView(L,'client')}`;
-}
-function vRequests(){
-  const me=byId(S.me);const L=S.book.filter(b=>b.crew===S.me);
-  return `<div class="head"><div><h1>Booking requests</h1><p>Signed in as ${esc(me.name)}. Accept or decline, and chat with the client.</p></div>${meSel()}</div>${chatView(L,'crew')}`;
-}
-function meSel(){return `<div><label for="me-sel">Signed in as</label><select id="me-sel" style="width:auto">${S.crew.filter(c=>c.status==='live').map(c=>`<option value="${c.id}" ${c.id===S.me?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`}
-function vProfile(){
-  const c=byId(S.me);
-  const exp=c.certs.filter(x=>certState(x[2])[0]!=='ok');
-  const pend=S.book.filter(b=>b.crew===c.id&&b.status==='pending').length;
-  return `<div class="head"><div><h1>My profile</h1><p>This is what clients see. Tap days in the calendar to mark yourself unavailable.</p></div>${meSel()}</div>
-  <div class="grid2"><div class="card">${profileBody(c,'crew')}</div>
-  <div style="display:grid;gap:16px">
-   <div class="route"><h3>Your week ahead</h3><div class="meta"><div>Booking requests<b style="font:400 38px var(--serif);color:var(--goldhi)">${pend}</b></div><div>Profile views this week<b style="font:400 38px var(--serif);color:var(--goldhi)">${14+parseInt(c.id.slice(1))*3}</b></div><div>Status<b>${c.status==='live'?'Verified and live':'Awaiting vetting'}</b></div></div>
-   ${pend?'<button class="btn gold" style="margin-top:18px" data-go="requests">Review requests</button>':''}</div>
-   <div class="panel"><h3>Certificate reminders</h3>${exp.length?exp.map(x=>{const [k,t]=certState(x[2]);return `<div class="doc"><span>${x[0]}<br><span class="note">${fmt(x[2])}</span></span><span class="tag ${k}">${t}</span></div>`}).join(''):'<p class="note">Everything is in date. We will remind you 60 days before anything expires.</p>'}</div>
-   <div class="panel"><h3>Refer a colleague</h3><p class="note" style="font-size:15px">Visota is invitation only. Verified crew can refer up to ${REF_CAP} colleagues they have flown with, and your name appears on their profile.</p>
-   ${referred(c.id).map(x=>`<div class="doc"><span>${esc(x.name)}<br><span class="note">${x.status==='live'?'Verified and live':x.status==='pending'?'Applied, in vetting':'Not accepted'}</span></span><span class="tag ${x.status==='live'?'ok':'warn'}">${x.status==='live'?'Live':'Pending'}</span></div>`).join('')}
-   ${S.invites.filter(x=>x.by===c.id).map(x=>`<div class="doc"><span>${esc(x.name)}<br><span class="note">Invitation sent</span></span><span class="tag">Invited</span></div>`).join('')}
-   ${c.status!=='live'?'<p class="note">You can refer colleagues once you are verified.</p>':(()=>{const left=REF_CAP-referred(c.id).length-S.invites.filter(x=>x.by===c.id).length;return left>0?`<form id="reff" style="margin-top:14px"><div class="row"><div class="f" style="margin-bottom:10px"><label for="ref-name">Colleague's name</label><input id="ref-name" required autocomplete="off"></div><div class="f" style="margin-bottom:10px"><label for="ref-flown">Where you flew together</label><input id="ref-flown" required autocomplete="off" placeholder="Operator or aircraft"></div></div><button class="btn sm" type="submit">Send referral</button><p class="note">${left} of ${REF_CAP} referrals left.</p></form>`:'<p class="note">You have used all your referrals.</p>'})()}</div>
-   <div class="panel"><h3>Documents</h3><p class="note">Upload a renewed certificate and it goes back to the team for a quick check.</p>
-   <label for="up" class="btn alt" style="display:inline-flex;align-items:center;margin:0">Upload a document</label><input type="file" id="up" hidden><p id="upn" class="note"></p></div>
-  </div></div>`;
-}
-function vVetting(){
-  const P=S.crew.filter(c=>c.status==='pending');const live=S.crew.filter(c=>c.status==='live');
-  const soon=[];live.forEach(c=>c.certs.forEach(x=>{if(certState(x[2])[0]!=='ok')soon.push([c,x])}));
-  return `<div class="head"><div><h1>Crew vetting</h1><p>Every applicant needs a referral from verified crew, and every document is checked before a profile goes live. Tick each document once you have seen the original.</p></div></div>
-  <div class="stats"><div><b>${live.length}</b><span>Verified crew live</span></div><div><b>${P.length}</b><span>Waiting for vetting</span></div><div><b>${S.book.length}</b><span>Booking requests</span></div><div><b>${S.book.filter(b=>b.status==='confirmed').length}</b><span>Confirmed bookings</span></div></div>
-  <div class="grid2"><div class="vq">${P.length?P.map(c=>{const chk=S.reasons[c.id]||{};const all=c.certs.every((_,i)=>chk[i]);const bad=c.certs.some(x=>certState(x[2])[0]==='bad');
-   return `<div class="card"><div class="ph" style="margin:0 0 10px">${av(c)}<div><h3>${esc(c.name)}</h3><span class="note">Applied ${c.applied} · ${AP[c.base][0]} · ${c.years} yrs · ${c.types.join(', ')}</span></div></div>
-   <div class="refrow"><span>Referred by <b>${esc(byId(c.ref.by).name)}</b><span class="note">${esc(c.ref.note)}</span></span><span class="tag ${refOk(c)?'ok':'bad'}">${refOk(c)?'Referrer verified':'Referrer not verified'}</span></div>
-   ${c.certs.map((x,i)=>{const [k,t]=certState(x[2]);return `<div class="doc"><label class="tog" style="font-weight:500"><input type="checkbox" data-chk="${c.id}:${i}" ${chk[i]?'checked':''}> ${x[0]}.pdf</label><span><span class="note">${fmt(x[2])}</span> <span class="tag ${k}">${t}</span></span></div>`}).join('')}
-   ${bad?'<p class="tag bad" style="margin-top:12px;white-space:normal">One certificate has expired. Ask for a renewal before approving.</p>':''}
-   ${refOk(c)?'':`<p class="tag bad" style="margin-top:12px;white-space:normal">${esc(byId(c.ref.by).name)} is not verified yet. Approve them first, or ask for a referral from verified crew.</p>`}
-   <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ok sm" data-appr="${c.id}" ${all&&!bad&&refOk(c)?'':'disabled'}>Approve and publish</button><button class="btn alt sm" data-ask="${c.id}">Ask for documents</button><button class="btn bad sm" data-rej="${c.id}">Reject</button></div></div>`}).join(''):'<div class="card empty">The queue is clear. New applicants appear here.</div>'}</div>
-  <div class="panel"><h3>Expiring certificates</h3><p class="note">Live crew with something expiring within 60 days.</p>
-   ${soon.length?soon.map(([c,x])=>{const [k,t]=certState(x[2]);return `<div class="doc"><span><b>${esc(c.name)}</b><br><span class="note">${x[0]}, ${fmt(x[2])}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="tag ${k}">${t}</span><button class="btn alt sm" data-remind="${esc(c.name)}">Remind</button></span></div>`}).join(''):'<p class="note">Nothing expiring soon.</p>'}</div></div>`;
-}
-const V={post:vPost,matches:vMatches,bookings:vBookings,profile:vProfile,requests:vRequests,vetting:vVetting};
-
-function render(){
-  const app=document.getElementById('app');
-  S.role=ROLE_OF(S.view);
-  const badge=v=>{const n=v==='requests'?S.book.filter(b=>b.crew===S.me&&b.status==='pending').length:v==='vetting'?S.crew.filter(c=>c.status==='pending').length:0;return n?`<span class="n" aria-label="${n} waiting">${n}</span>`:''};
-  const k=STEPS.findIndex(x=>x[0]===S.view);
-  document.getElementById('nav').innerHTML=STEPS.map(([v,t,r],i)=>`<li class="${i===k?'on':i<k?'done':''}"><button data-go="${v}" ${i===k?'aria-current="step"':''}><span class="num">${i<k?'✓':i+1}</span><b>${t}</b><small>${ROLE_NAME[r]}</small></button>${badge(v)}</li>`).join('');
-  const me=byId(S.me);
-  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the client<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">V</span><span>You are<b>The Visota team</b></span>`;
-  const nx=STEPS[k+1];
-  document.getElementById('guide').innerHTML=`<div class="who2">${who}</div><p class="hint"><em>Step ${k+1} of ${STEPS.length}</em>${STEPS[k][3]()}</p>
-   <div class="gnav">${k?`<button class="btn alt sm" data-go="${STEPS[k-1][0]}">Back</button>`:''}${nx?`<button class="btn gold sm" data-go="${nx[0]}">Next<span class="nl">: ${nx[1].toLowerCase()}</span></button>`:'<button class="btn gold sm" data-go="post">Back to the start</button>'}</div>`;
-  app.innerHTML=V[S.view]();
-  const m=document.getElementById('msgs');if(m)m.scrollTop=m.scrollHeight;
-  const on=document.querySelector('.steps .on'),sc=on?.closest('.in');if(sc)sc.scrollLeft=on.offsetLeft-(sc.clientWidth-on.offsetWidth)/2;
-  save();
-}
-function go(v){if(!V[v])return;S.view=v;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
-
-/* ---------- events ---------- */
-function readJob(){
-  const g=id=>document.getElementById(id);if(!g('jobf'))return;
-  const j=S.job;j.from=g('j-from').value;j.to=g('j-to').value;j.start=g('j-start').value||j.start;j.end=g('j-end').value||j.end;
-  if(j.end<j.start)j.end=j.start;j.type=g('j-type').value;j.crew=+g('j-crew').value;j.rate=+g('j-rate').value||j.rate;j.notes=g('j-notes').value;
-}
-document.addEventListener('click',e=>{
-  const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
-  if(d.go){e.preventDefault();go(d.go);return}
-  if(t.id==='reset'){S=fresh();go('post');toast('Demo reset');return}
-  if(t.classList.contains('chip')&&t.closest('#jobf')){const on=t.getAttribute('aria-pressed')!=='true';t.setAttribute('aria-pressed',on);const k=t.parentElement.id==='j-langs'?'langs':'certs';
-    const arr=S.job[k];const v=d.v;S.job[k]=on?[...arr,v]:arr.filter(x=>x!==v);readJob();render();return}
-  if(d.prof){openProfile(d.prof);return}
-  if(d.req&&!t.closest('#reqf')){openRequest(d.req);return}
-  if('close' in d){document.getElementById('dlg').close();return}
-  if(d.sel){S.sel=d.sel;render();return}
-  if(d.acc||d.dec){const b=S.book.find(x=>x.id===(d.acc||d.dec));b.status=d.acc?'confirmed':'declined';
-    b.msgs.push(['sys',d.acc?`${byId(b.crew).name} accepted. Booking confirmed, contract and payment agreed off-platform.`:`${byId(b.crew).name} declined this request.`]);
-    if(d.acc){const c=byId(b.crew);c.off.push([b.start,b.end])}
-    render();toast(d.acc?'Booking confirmed. The client has been emailed.':'Request declined');return}
-  if(d.appr){const c=byId(d.appr);c.status='live';render();toast(`${c.name} is verified and now appears in client matches`);return}
-  if(d.rej){const c=byId(d.rej);c.status='rejected';render();toast(`${c.name} rejected and told why by email`);return}
-  if(d.ask){toast(`Request for updated documents sent to ${byId(d.ask).name}`);return}
-  if(d.remind){toast(`Renewal reminder sent to ${d.remind}`);return}
-  if(d.day){const c=byId(S.me);const s=d.day;const i=c.off.findIndex(([a,b])=>s>=a&&s<=b);
-    if(i<0)c.off.push([s,s]);else{const [a,b]=c.off[i];c.off.splice(i,1);
-      const prev=D(s);prev.setDate(prev.getDate()-1);const next=D(s);next.setDate(next.getDate()+1);
-      if(a<s)c.off.push([a,iso(prev)]);if(b>s)c.off.push([iso(next),b])}
-    render();return}
+form.addEventListener("change", e => {
+  if (e.target.name !== "role") return;
+  const crew = e.target.value === "Flight attendant";
+  document.getElementById("reff").hidden = !crew;
+  document.querySelector("#orgf label").textContent = crew ? "Recent operator (optional)" : "Company";
 });
-document.addEventListener('change',e=>{
-  const t=e.target;
-  if(t.closest('#jobf')){readJob();render();return}
-  if(t.id==='f-avail'){S.f.avail=t.checked;render()}
-  if(t.id==='f-ver'){S.f.ver=t.checked;render()}
-  if(t.id==='f-sort'){S.f.sort=t.value;render()}
-  if(t.id==='me-sel'){S.me=t.value;S.sel=null;render()}
-  if(t.dataset.chk){const [id,i]=t.dataset.chk.split(':');(S.reasons[id]??={})[i]=t.checked;render()}
-  if(t.id==='up'&&t.files[0]){document.getElementById('upn').textContent=`${t.files[0].name} uploaded. The team will check it within one working day.`;toast('Document sent for checking')}
-});
-const REPLIES={client:['Thanks, that works for us.','Great, I will send the catering order over shortly.','Perfect. The aircraft will be on stand two hours before departure.'],crew:['Sounds good, I will plan the menu around that.','Noted. I will be at the FBO two hours before departure.','Thank you, see you on the day.']};
-document.addEventListener('submit',e=>{
-  e.preventDefault();const f=e.target;
-  if(f.id==='jobf'){readJob();go('matches');return}
-  if(f.id==='reff'){const n=document.getElementById('ref-name').value.trim();if(!n)return;S.invites.push({by:S.me,name:n,flown:document.getElementById('ref-flown').value.trim()});render();toast(`Invitation sent to ${n}. Your referral goes with their application.`);return}
-  if(f.id==='reqf'){const id=f.querySelector('[data-for]').dataset.for;const c=byId(id);const j=S.job;
-    const b={id:'b'+Date.now(),crew:id,client:MYCLIENT,from:j.from,to:j.to,start:j.start,end:j.end,type:j.type,rate:Math.min(c.rate,j.rate),status:'pending',msgs:[['client',document.getElementById('req-msg').value.trim()||'Are you available?']]};
-    S.book.unshift(b);S.sel=b.id;S.me=id;document.getElementById('dlg').close();go('bookings');toast(`Request sent to ${c.name}. Press Next to see it from the crew side.`);return}
-  if(f.id==='sendf'){const i=document.getElementById('msg-in');const v=i.value.trim();if(!v)return;
-    const b=S.book.find(x=>x.id===S.sel);const side=S.role==='crew'?'crew':'client';b.msgs.push([side,v]);render();
-    const other=side==='client'?'crew':'client';const sel=S.sel;
-    setTimeout(()=>{const bb=S.book.find(x=>x.id===sel);if(!bb)return;const R=REPLIES[other];bb.msgs.push([other,R[bb.msgs.length%R.length]]);if(S.sel===sel&&(S.view==='bookings'||S.view==='requests'))render()},1400);
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  status.className = "status";
+  const bad = [...form.querySelectorAll("[required]")].find(el =>
+    el.type === "radio" ? !form.querySelector(`[name="${el.name}"]:checked`) : !el.checkValidity());
+  if (bad) {
+    status.className = "status bad";
+    status.textContent = bad.type === "radio" ? "Tell us whether you book crew or are a flight attendant."
+      : bad.type === "checkbox" ? "Please tick the box so we can store your details."
+      : bad.type === "email" ? "Please enter a valid email address." : "Please fill in your name and email.";
+    bad.focus();
+    return;
+  }
+  if (!FORM_ENDPOINT) {
+    status.textContent = "Registration opens very soon. Please check back shortly.";
+    return;
+  }
+  send.disabled = true;
+  status.textContent = "Sending…";
+  try {
+    const res = await fetch(FORM_ENDPOINT, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+    if (!res.ok) throw new Error(res.status);
+    document.getElementById("fields").hidden = true;
+    document.getElementById("done").hidden = false;
+  } catch {
+    status.className = "status bad";
+    status.textContent = "That didn't go through. Please try again in a moment.";
+  } finally {
+    send.disabled = false;
   }
 });
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!==S.view)go(v)});
-addEventListener('claude:export',e=>e.detail.setRows('#app',S.crew.map(c=>({Name:c.name,Base:AP[c.base][0],Status:c.status,'Referred by':c.ref?.by==='founding'?'Founding crew':byId(c.ref.by).name,Languages:c.langs.join(', '),Aircraft:c.types.join(', '),'Day rate':'£'+c.rate}))));
-
-function start(d){
-  S=d&&d.crew?d:fresh();S.invites??=[];if(!S.crew[0].ref)S=fresh();
-  const v=location.hash.slice(1);if(V[v])S.view=v;
-  render();
-}
-h?.ready?h.ready(start):start(h?.data??null);
-}
 </script>
 </body>
 </html>
