@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visota Air Talent demo</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that lets European private aviation operators book vetted freelance cabin crew. Follow a six step guided walkthrough, as the operator, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with referrals, certificates and availability, refer a colleague, send a booking request, chat, and approve new crew. Looks like a shipped premium web app in a dark Champagne Night style: warm black surfaces, sparing champagne gold, a letterspaced Marcellus wordmark with a fine gold rule, engraved-style headings, uppercase tracked labels and buttons, sharp corners and hairlines with no shadows. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that lets private aviation operators book vetted freelance cabin crew. Follow a six step guided walkthrough, as the operator, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with referrals, certificates and availability, refer a colleague, send a booking request, chat, and approve new crew. Looks like a shipped premium web app in a dark Champagne Night style: warm black surfaces, sparing champagne gold, a letterspaced Marcellus wordmark with a fine gold rule, engraved-style headings, uppercase tracked labels and buttons, sharp corners and hairlines with no shadows. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -236,7 +236,7 @@ const SEED_CREW=[
  {id:'c12',ref:{by:'c3',note:'Ana and I flew Ljubljana ski charters together. Fluent in four languages and never flustered.'},name:'Ana Kovač',base:'LJU',langs:['Slovenian','English','German','Italian'],years:6,types:['Challenger 350','Global 6000'],rate:420,cur:'€',status:'live',
   about:'Ljubljana based, six years with a Central European charter operator. Alpine and Adriatic trips.',
   certs:[...std('eu','2028-07-01','2027-08-20','2027-10-10','2027-06-30','2027-05-20','2027-05-20'),['SEP Global 6000','Operator training','2027-09-15']],off:[]},
- {id:'c13',ref:{by:'c2',note:'Yasmin and I worked VVIP Gulf trips for years. Crew from outside Europe, but held to exactly the same checks.'},name:'Yasmin Farouk',base:'DXB',langs:['Arabic','English','French'],years:10,types:['Global 7500','Gulfstream G650','Boeing BBJ'],rate:540,cur:'€',status:'live',
+ {id:'c13',ref:{by:'c2',note:'Yasmin and I worked VVIP Gulf trips for years. Held to exactly the same checks as everyone else.'},name:'Yasmin Farouk',base:'DXB',langs:['Arabic','English','French'],years:10,types:['Global 7500','Gulfstream G650','Boeing BBJ'],rate:540,cur:'€',status:'live',
   about:'Dubai based, ten years on ultra long range VVIP flights. Flies into Europe and Africa for owner trips.',
   certs:[...std('eu','2028-09-01','2027-10-01','2027-12-01','2027-09-01','2027-08-01','2027-08-01'),['SEP Gulfstream G650','Operator training','2027-11-30']],off:[]},
  {id:'c10',ref:{by:'c8',note:'Liam was my junior on midsize jets. Ready for large cabin with the right mentoring.'},name:'Liam O\'Connor',base:'FAB',langs:['English'],years:3,types:['Citation Latitude'],rate:300,cur:'£',status:'pending',applied:'today',
@@ -356,7 +356,7 @@ function vPost(){
    <button class="btn gold" type="submit">Find matching crew</button>
   </form>
   <div>${routeCard(j,`<p class="hl"><b>${n}</b> verified crew are a strong match right now.</p>`)}
-  <div class="panel" style="margin-top:16px"><h3>How it works for operators</h3><p class="note" style="font-size:15px">You book from a small, curated pool. Crew join by invitation only: each one is personally vouched for by verified crew they have flown with, and our team checks their UK CAA or EASA attestation and training before they go live. Crew are based across Europe and beyond. You see certificate expiry dates against your trip and pay the crew day rate plus a ${FEE}% Visota booking fee. Crew use Visota free.</p></div></div></div>`;
+  <div class="panel" style="margin-top:16px"><h3>How it works for operators</h3><p class="note" style="font-size:15px">You book from a small, curated pool. Crew join by invitation only: each one is personally vouched for by verified crew they have flown with, and our team checks their UK CAA or EASA attestation and training before they go live. Crew can be based anywhere. You see certificate expiry dates against your trip and pay the crew day rate plus a ${FEE}% Visota booking fee. Crew use Visota free.</p></div></div></div>`;
 }
 
 function vMatches(){

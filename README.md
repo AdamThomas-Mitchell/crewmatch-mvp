@@ -1,6 +1,6 @@
 # Visota Air Talent
 
-Visota Air Talent is the crew platform from Visota: a referral-only marketplace where European private aviation operators book vetted freelance cabin crew from anywhere. Crew are checked against UK CAA or EASA cabin crew attestations and use it free. Operators pay a 10 to 15% booking fee. GitHub Pages serves this repository as a static site.
+Visota Air Talent is the crew platform from Visota: a referral-only marketplace where private aviation operators book vetted freelance cabin crew, wherever they are based. Crew are checked against UK CAA or EASA cabin crew attestations and use it free. Operators pay a 10 to 15% booking fee. GitHub Pages serves this repository as a static site.
 
 - `index.html`: the landing page. Explains the problem and the core features (including referral-only crew) and has a "Register your interest" form.
 - `demo/index.html`: the clickable, single-file MVP demo. All people, companies and rates are sample data.
