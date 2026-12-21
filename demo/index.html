@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visota Air Talent demo</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that connects private aviation clients with vetted freelance cabin crew. Follow a six step guided walkthrough, as the client, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with referrals, certificates and availability, refer a colleague, send a booking request, chat, and approve new crew. Looks like a shipped premium web app in a dark Champagne Night style: warm black surfaces, sparing champagne gold, a letterspaced Marcellus wordmark with a fine gold rule, engraved-style headings, uppercase tracked labels and buttons, sharp corners and hairlines with no shadows. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
+<meta name="claude:search" content="Visota Air Talent: a clickable prototype of a marketplace that lets private aviation operators book vetted freelance cabin crew. Follow a six step guided walkthrough, as the operator, the crew member and the vetting team, to post a trip, see ranked crew matches, open verified profiles with referrals, certificates and availability, refer a colleague, send a booking request, chat, and approve new crew. Looks like a shipped premium web app in a dark Champagne Night style: warm black surfaces, sparing champagne gold, a letterspaced Marcellus wordmark with a fine gold rule, engraved-style headings, uppercase tracked labels and buttons, sharp corners and hairlines with no shadows. Also known as a crew booking platform, job board or two-sided marketplace mock-up.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -169,6 +169,10 @@ dialog::backdrop{background:rgb(8 9 11/.72)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .doc{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .vq{display:grid;gap:18px}
+.fees{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));border-top:1px solid var(--line);margin:14px 0 4px}
+.fees div{padding:10px 12px 10px 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.fees b{display:block;letter-spacing:0;text-transform:none;color:var(--ink);font-size:15px;font-weight:600;margin-top:2px}
+.fees div:last-child b{color:var(--gold)}
 .empty{padding:48px;text-align:center;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -179,7 +183,7 @@ dialog::backdrop{background:rgb(8 9 11/.72)}
 <header class="pad">
   <div class="bar">
     <a class="logo" href="../" style="color:inherit;text-decoration:none" title="Back to the Visota home page"><span class="wm">Visota</span><small>Air Talent</small></a>
-    <span class="hdnote">Interactive demo · all names and rates are sample data</span>
+    <span class="hdnote">Interactive demo · all names, operators and rates are sample data</span>
     <button class="reset" id="reset">Restart demo</button>
   </div>
 </header>
@@ -191,49 +195,59 @@ dialog::backdrop{background:rgb(8 9 11/.72)}
 
 <script>
 {
-const AP={FAB:['Farnborough','London'],LTN:['London Luton','London'],BQH:['Biggin Hill','London'],GVA:['Geneva','Geneva'],NCE:['Nice','Nice'],LBG:['Paris Le Bourget','Paris'],ZRH:['Zurich','Zurich'],IBZ:['Ibiza','Ibiza'],OLB:['Olbia','Olbia']};
+const AP={FAB:['Farnborough','London'],LTN:['London Luton','London'],BQH:['Biggin Hill','London'],GVA:['Geneva','Geneva'],NCE:['Nice','Nice'],LBG:['Paris Le Bourget','Paris'],ZRH:['Zurich','Zurich'],IBZ:['Ibiza','Ibiza'],OLB:['Olbia','Olbia'],MLA:['Malta','Malta'],LJU:['Ljubljana','Ljubljana'],DXB:['Dubai','Dubai']};
 const TYPES=['Global 6000','Global 7500','Gulfstream G650','Falcon 7X','Falcon 8X','Challenger 350','Phenom 300','Citation Latitude','Airbus ACJ319','Boeing BBJ'];
-const CERTS=['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3','Security awareness','Fire and smoke training','Water survival'];
-const LANGS=['English','French','Italian','German','Spanish','Arabic','Russian','Portuguese','Polish'];
+const CERTS=['Cabin crew attestation','Aviation first aid','Food hygiene level 3','Security awareness','Fire and smoke training','Water survival'];
+const LANGS=['English','French','Italian','German','Spanish','Arabic','Russian','Portuguese','Polish','Slovenian','Maltese'];
 const COLORS=['#1f3a33','#5a2a2e','#2b3447','#4a3b2a','#38404a','#23403f','#4b2f45','#3b3a36','#5c4126','#2f3d2a'];
-const std=(y1,y2,y3,y4,y5,y6)=>[['EASA cabin crew attestation','EASA / national authority',y1],['Aviation first aid','Approved training organisation',y2],['Food hygiene level 3','Food safety awarding body',y3],['Security awareness','Operator security programme',y4],['Fire and smoke training','Approved training organisation',y5],['Water survival','Approved training organisation',y6]];
+const AUTH={uk:'UK CAA',eu:'EASA member state authority'};
+const std=(a,y1,y2,y3,y4,y5,y6)=>[['Cabin crew attestation',AUTH[a],y1],['Aviation first aid','Approved training organisation',y2],['Food hygiene level 3','Food safety awarding body',y3],['Security awareness','Operator security programme',y4],['Fire and smoke training','Approved training organisation',y5],['Water survival','Approved training organisation',y6]];
 const SEED_CREW=[
- {id:'c1',ref:{by:'founding'},name:'Sophie Laurent',base:'FAB',langs:['English','French','Italian'],years:9,types:['Global 6000','Global 7500','Falcon 7X'],rate:450,status:'live',
+ {id:'c1',ref:{by:'founding'},name:'Sophie Laurent',base:'FAB',langs:['English','French','Italian'],years:9,types:['Global 6000','Global 7500','Falcon 7X'],rate:450,cur:'£',status:'live',
   about:'Former long-haul first class crew, nine years in VVIP business aviation. Known for silver service, fine wine and discreet family travel.',
-  certs:[...std('2029-03-01','2027-09-14','2028-05-02','2027-11-30','2027-06-20','2027-06-20'),['SEP Global 6000','Operator training',  '2027-08-31'],['SEP Falcon 7X','Operator training','2027-04-30']],off:[['2027-01-20','2027-01-24']]},
- {id:'c2',ref:{by:'founding'},name:'Amira Haddad',base:'LTN',langs:['English','Arabic','French'],years:12,types:['Gulfstream G650','Global 6000','Airbus ACJ319'],rate:520,status:'live',
+  certs:[...std('uk','2029-03-01','2027-09-14','2028-05-02','2027-11-30','2027-06-20','2027-06-20'),['SEP Global 6000','Operator training',  '2027-08-31'],['SEP Falcon 7X','Operator training','2027-04-30']],off:[['2027-01-20','2027-01-24']]},
+ {id:'c2',ref:{by:'founding'},name:'Amira Haddad',base:'LTN',langs:['English','Arabic','French'],years:12,types:['Gulfstream G650','Global 6000','Airbus ACJ319'],rate:520,cur:'£',status:'live',
   about:'Twelve years on heads-of-state and Gulf family charters. Calm under pressure, strong on long-range catering planning.',
-  certs:[...std('2028-10-01','2027-05-03','2027-12-12','2027-07-01','2027-03-15','2027-03-15'),['SEP Global 6000','Operator training','2027-01-10'],['SEP Gulfstream G650','Operator training','2027-10-10']],off:[]},
- {id:'c3',ref:{by:'c2',note:'Jonas covered my Zurich ski shuttles two winters running. Calm, quick and very discreet.'},name:'Jonas Weber',base:'ZRH',langs:['German','English'],years:6,types:['Challenger 350','Falcon 7X'],rate:380,status:'live',
+  certs:[...std('uk','2028-10-01','2027-05-03','2027-12-12','2027-07-01','2027-03-15','2027-03-15'),['SEP Global 6000','Operator training','2027-01-10'],['SEP Gulfstream G650','Operator training','2027-10-10']],off:[]},
+ {id:'c3',ref:{by:'c2',note:'Jonas covered my Zurich ski shuttles two winters running. Calm, quick and very discreet.'},name:'Jonas Weber',base:'ZRH',langs:['German','English'],years:6,types:['Challenger 350','Falcon 7X'],rate:445,cur:'€',status:'live',
   about:'Swiss-based, ex-Lufthansa. Short notice specialist for ski season shuttles.',
-  certs:[...std('2028-01-01','2027-04-11','2027-08-08','2027-05-01','2027-02-01','2027-02-01'),['SEP Challenger 350','Operator training','2027-07-07']],off:[]},
- {id:'c4',ref:{by:'c1',note:'Elena and I flew Nice rotations together for three summers. Owners ask for her by name.'},name:'Elena Rossi',base:'NCE',langs:['Italian','English','French'],years:8,types:['Global 6000','Falcon 8X'],rate:430,status:'live',
+  certs:[...std('eu','2028-01-01','2027-04-11','2027-08-08','2027-05-01','2027-02-01','2027-02-01'),['SEP Challenger 350','Operator training','2027-07-07']],off:[]},
+ {id:'c4',ref:{by:'c1',note:'Elena and I flew Nice rotations together for three summers. Owners ask for her by name.'},name:'Elena Rossi',base:'NCE',langs:['Italian','English','French'],years:8,types:['Global 6000','Falcon 8X'],rate:505,cur:'€',status:'live',
   about:'Riviera based, regular on summer Mediterranean rotations and yacht owner flights.',
-  certs:[...std('2028-06-01','2027-06-30','2027-10-01','2027-09-01','2027-05-05','2027-05-05'),['SEP Global 6000','Operator training','2027-09-30']],off:[['2027-01-08','2027-01-11']]},
- {id:'c5',ref:{by:'c7',note:'Chloe ran the cabin on a light jet tour I joined. Organised, warm and genuinely good with wine.'},name:'Chloe Bennett',base:'BQH',langs:['English','Spanish'],years:4,types:['Phenom 300','Citation Latitude','Challenger 350'],rate:320,status:'live',
+  certs:[...std('eu','2028-06-01','2027-06-30','2027-10-01','2027-09-01','2027-05-05','2027-05-05'),['SEP Global 6000','Operator training','2027-09-30']],off:[['2027-01-08','2027-01-11']]},
+ {id:'c5',ref:{by:'c7',note:'Chloe ran the cabin on a light jet tour I joined. Organised, warm and genuinely good with wine.'},name:'Chloe Bennett',base:'BQH',langs:['English','Spanish'],years:4,types:['Phenom 300','Citation Latitude','Challenger 350'],rate:320,cur:'£',status:'live',
   about:'Light and midsize jet specialist, also holds a WSET level 2 in wine.',
-  certs:[...std('2028-02-01','2027-03-03','2027-04-04','2027-02-02','2027-01-30','2027-01-30'),['SEP Challenger 350','Operator training','2027-06-06']],off:[]},
- {id:'c6',ref:{by:'founding'},name:'Marta Kowalska',base:'GVA',langs:['Polish','English','Russian','French'],years:10,types:['Boeing BBJ','Airbus ACJ319','Gulfstream G650'],rate:500,status:'live',
+  certs:[...std('uk','2028-02-01','2027-03-03','2027-04-04','2027-02-02','2027-01-30','2027-01-30'),['SEP Challenger 350','Operator training','2027-06-06']],off:[]},
+ {id:'c6',ref:{by:'founding'},name:'Marta Kowalska',base:'GVA',langs:['Polish','English','Russian','French'],years:10,types:['Boeing BBJ','Airbus ACJ319','Gulfstream G650'],rate:585,cur:'€',status:'live',
   about:'Bizliner lead cabin attendant, used to running a three-person cabin team.',
-  certs:[...std('2028-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01'),['SEP Boeing BBJ','Operator training','2027-12-01'],['SEP Gulfstream G650','Operator training','2027-05-01']],off:[]},
- {id:'c7',ref:{by:'c1',note:'Thomas and I crewed a Global 6000 tour of the Gulf. His pastry is famous with principals.'},name:'Thomas Dubois',base:'LBG',langs:['French','English'],years:7,types:['Falcon 7X','Falcon 8X','Global 6000'],rate:410,status:'live',
+  certs:[...std('eu','2028-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01','2027-08-01'),['SEP Boeing BBJ','Operator training','2027-12-01'],['SEP Gulfstream G650','Operator training','2027-05-01']],off:[]},
+ {id:'c7',ref:{by:'c1',note:'Thomas and I crewed a Global 6000 tour of the Gulf. His pastry is famous with principals.'},name:'Thomas Dubois',base:'LBG',langs:['French','English'],years:7,types:['Falcon 7X','Falcon 8X','Global 6000'],rate:480,cur:'€',status:'live',
   about:'Paris based, ex-Air France La Première. Trained pastry chef.',
-  certs:[...std('2028-04-01','2027-10-10','2027-10-10','2027-10-10','2027-04-04','2027-04-04'),['SEP Global 6000','Operator training','2027-06-15'],['SEP Falcon 7X','Operator training','2027-06-15']],off:[]},
- {id:'c8',ref:{by:'c2',note:'Isabel worked alongside me at a fractional operator for four years. I would put her on any of my trips.'},name:'Isabel Costa',base:'LTN',langs:['Portuguese','English','Spanish'],years:5,types:['Global 6000','Gulfstream G650'],rate:400,status:'pending',applied:'3 days ago',
+  certs:[...std('eu','2028-04-01','2027-10-10','2027-10-10','2027-10-10','2027-04-04','2027-04-04'),['SEP Global 6000','Operator training','2027-06-15'],['SEP Falcon 7X','Operator training','2027-06-15']],off:[]},
+ {id:'c8',ref:{by:'c2',note:'Isabel worked alongside me at a fractional operator for four years. I would put her on any of my trips.'},name:'Isabel Costa',base:'LTN',langs:['Portuguese','English','Spanish'],years:5,types:['Global 6000','Gulfstream G650'],rate:400,cur:'£',status:'pending',applied:'3 days ago',
   about:'Moving from a fractional operator to freelance. Looking for Global and Gulfstream work.',
-  certs:[...std('2028-11-01','2027-07-07','2027-09-09','2027-07-07','2027-02-20','2026-11-30'),['SEP Global 6000','Operator training','2027-05-31']],off:[]},
- {id:'c9',ref:{by:'c6',note:'Nadia and I shared a BBJ cabin on several long range trips. One of the best I have worked with.'},name:'Nadia Petrova',base:'GVA',langs:['Russian','English','French'],years:11,types:['Gulfstream G650','Global 7500'],rate:490,status:'pending',applied:'yesterday',
+  certs:[...std('uk','2028-11-01','2027-07-07','2027-09-09','2027-07-07','2027-02-20','2026-11-30'),['SEP Global 6000','Operator training','2027-05-31']],off:[]},
+ {id:'c9',ref:{by:'c6',note:'Nadia and I shared a BBJ cabin on several long range trips. One of the best I have worked with.'},name:'Nadia Petrova',base:'GVA',langs:['Russian','English','French'],years:11,types:['Gulfstream G650','Global 7500'],rate:575,cur:'€',status:'pending',applied:'yesterday',
   about:'Ultra long range specialist, eleven years with a Geneva management company.',
-  certs:[...std('2029-01-01','2027-12-01','2028-01-01','2027-12-01','2027-09-01','2027-09-01'),['SEP Gulfstream G650','Operator training','2027-11-01']],off:[]},
- {id:'c10',ref:{by:'c8',note:'Liam was my junior on midsize jets. Ready for large cabin with the right mentoring.'},name:'Liam O\'Connor',base:'FAB',langs:['English'],years:3,types:['Citation Latitude'],rate:300,status:'pending',applied:'today',
+  certs:[...std('eu','2029-01-01','2027-12-01','2028-01-01','2027-12-01','2027-09-01','2027-09-01'),['SEP Gulfstream G650','Operator training','2027-11-01']],off:[]},
+ {id:'c11',ref:{by:'c6',note:'Maria crewed Malta to Geneva shuttles with me all last summer. Spotless cabin, lovely with families.'},name:'Maria Borg',base:'MLA',langs:['English','Italian','Maltese'],years:7,types:['Global 6000','Challenger 350','Falcon 7X'],rate:470,cur:'€',status:'live',
+  about:'Malta based, seven years with an island AOC operator. Mediterranean rotations and long-range family trips.',
+  certs:[...std('eu','2028-12-01','2027-09-01','2027-11-01','2027-08-01','2027-07-01','2027-07-01'),['SEP Global 6000','Operator training','2027-10-31'],['SEP Challenger 350','Operator training','2027-08-15']],off:[]},
+ {id:'c12',ref:{by:'c3',note:'Ana and I flew Ljubljana ski charters together. Fluent in four languages and never flustered.'},name:'Ana Kovač',base:'LJU',langs:['Slovenian','English','German','Italian'],years:6,types:['Challenger 350','Global 6000'],rate:420,cur:'€',status:'live',
+  about:'Ljubljana based, six years with a Central European charter operator. Alpine and Adriatic trips.',
+  certs:[...std('eu','2028-07-01','2027-08-20','2027-10-10','2027-06-30','2027-05-20','2027-05-20'),['SEP Global 6000','Operator training','2027-09-15']],off:[]},
+ {id:'c13',ref:{by:'c2',note:'Yasmin and I worked VVIP Gulf trips for years. Held to exactly the same checks as everyone else.'},name:'Yasmin Farouk',base:'DXB',langs:['Arabic','English','French'],years:10,types:['Global 7500','Gulfstream G650','Boeing BBJ'],rate:540,cur:'€',status:'live',
+  about:'Dubai based, ten years on ultra long range VVIP flights. Flies into Europe and Africa for owner trips.',
+  certs:[...std('eu','2028-09-01','2027-10-01','2027-12-01','2027-09-01','2027-08-01','2027-08-01'),['SEP Gulfstream G650','Operator training','2027-11-30']],off:[]},
+ {id:'c10',ref:{by:'c8',note:'Liam was my junior on midsize jets. Ready for large cabin with the right mentoring.'},name:'Liam O\'Connor',base:'FAB',langs:['English'],years:3,types:['Citation Latitude'],rate:300,cur:'£',status:'pending',applied:'today',
   about:'Three years on midsize jets, keen to step up to large cabin.',
-  certs:[...std('2028-09-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01')],off:[]}
+  certs:[...std('uk','2028-09-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01','2027-06-01')],off:[]}
 ];
-const SEED_JOB={from:'FAB',to:'NCE',start:'2027-01-09',end:'2027-01-12',type:'Global 6000',crew:1,langs:['French'],certs:['EASA cabin crew attestation','Aviation first aid','Food hygiene level 3'],rate:475,notes:'Family of four, two children. Owner prefers Mediterranean menus and a quiet, discreet service.'};
+const SEED_JOB={from:'GVA',to:'MLA',start:'2027-01-09',end:'2027-01-12',type:'Global 6000',crew:1,langs:['French'],certs:['Cabin crew attestation','Aviation first aid','Food hygiene level 3'],rate:560,cur:'€',notes:'Family of four, two children. Owner prefers Mediterranean menus and a quiet, discreet service.'};
 const SEED_BOOK=[
- {id:'b1',crew:'c7',client:'Altair Jet Management',from:'LBG',to:'GVA',start:'2026-12-21',end:'2026-12-22',type:'Falcon 7X',rate:410,status:'confirmed',
-  msgs:[['client','Hi Thomas, are you free for a Le Bourget to Geneva on the 21st, back on the 22nd?'],['crew','Yes, available. Any dietary notes for the passengers?'],['client','One vegetarian, one nut allergy. Catering is from the usual Le Bourget caterer.'],['crew','Perfect, I will confirm the order the day before and check the allergy labels on delivery.'],['sys','Booking confirmed. Rate and contract agreed off-platform.']]},
- {id:'b2',crew:'c1',client:'Kestrel Charter',from:'LTN',to:'IBZ',start:'2027-02-03',end:'2027-02-05',type:'Global 7500',rate:470,status:'pending',
+ {id:'b1',crew:'c7',client:'Altair Jet Management',from:'LBG',to:'GVA',start:'2026-12-21',end:'2026-12-22',type:'Falcon 7X',rate:480,cur:'€',status:'confirmed',
+  msgs:[['client','Hi Thomas, are you free for a Le Bourget to Geneva on the 21st, back on the 22nd?'],['crew','Yes, available. Any dietary notes for the passengers?'],['client','One vegetarian, one nut allergy. Catering is from the usual Le Bourget caterer.'],['crew','Perfect, I will confirm the order the day before and check the allergy labels on delivery.'],['sys','Booking confirmed. The operator paid the day rate plus the Visota booking fee.']]},
+ {id:'b2',crew:'c1',client:'Kestrel Charter',from:'LTN',to:'IBZ',start:'2027-02-03',end:'2027-02-05',type:'Global 7500',rate:450,cur:'£',status:'pending',
   msgs:[['client','Hello Sophie, we have a Luton to Ibiza on a Global 7500, 3 to 5 Feb, eight passengers. Would you be available?']]}
 ];
 const fresh=()=>({role:'client',view:'post',job:JSON.parse(JSON.stringify(SEED_JOB)),crew:JSON.parse(JSON.stringify(SEED_CREW)),book:JSON.parse(JSON.stringify(SEED_BOOK)),me:'c1',sel:null,invites:[],f:{avail:false,ver:true,sort:'score'},reasons:{}});
@@ -253,6 +267,12 @@ const byId=id=>S.crew.find(c=>c.id===id);
 const city=code=>AP[code][1];
 const tick='<svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l2 2h3v3l2 3-2 3v3h-3l-2 2-2-2H3v-3L1 8l2-3V2h3z" fill="currentColor"/><path d="M5 8l2 2 4-4" style="stroke:var(--card)" stroke-width="1.8" fill="none"/></svg>';
 const REF_CAP=3;
+const FX={'£':1.17,'€':1};/* sample conversion for the demo only */
+const conv=(n,from,to)=>from===to?n:Math.round(n*FX[from]/FX[to]/5)*5;
+const rateIn=(c,j)=>conv(c.rate,c.cur,j.cur);
+const FEE=12;/* booking fee %, paid by the operator; the plan is 10 to 15% */
+const fee=n=>Math.round(n*FEE/100);
+const price=(n,cur,nd)=>`<div class="fees"><div>Crew day rate<b>${cur}${n}</b></div><div>Visota fee (${FEE}%)<b>${cur}${fee(n)}</b></div><div>${nd} day${nd>1?'s':''}, operator pays<b>${cur}${(n+fee(n))*nd}</b></div></div><p class="note">The booking fee is paid by the operator. Crew use Visota free and keep their full day rate.</p>`;
 const refOk=c=>c.ref?.by==='founding'||byId(c.ref?.by)?.status==='live';
 const refBy=c=>c.ref?.by==='founding'?'<div class="refby">Founding crew, <b>vetted in person by Visota</b></div>':c.ref?`<div class="refby">Referred by <b>${esc(byId(c.ref.by).name)}</b>${byId(c.ref.by).status==='live'?', verified crew':', not yet verified'}</div>`:'';
 const referred=id=>S.crew.filter(c=>c.ref?.by===id);
@@ -276,6 +296,7 @@ function certState(exp,until){
 function score(c,j){
   const r=[];let s=0;
   const type=c.types.includes(j.type);r.push([type,`Flies ${j.type}`,25]);if(type)s+=25;
+  const att=cert(c,'Cabin crew attestation');if(att)r.unshift([att[2]>=j.end,`${att[1]==='UK CAA'?'UK CAA':'EASA'} attestation`,0]);
   const sep=cert(c,'SEP '+j.type);const sepOk=sep&&sep[2]>=j.end;
   r.push([sepOk,sep?(sepOk?`SEP ${j.type} valid`:`SEP ${j.type} expires ${fmtS(sep[2])}`):`No SEP ${j.type}`,15]);if(sepOk)s+=15;
   const need=j.certs.length;let got=0;
@@ -286,20 +307,20 @@ function score(c,j){
   const av=availFor(c,j.start,j.end);r.push([av,av?'Available all trip dates':'Unavailable on trip dates',15]);if(av)s+=15;
   const near=c.base===j.from?2:city(c.base)===city(j.from)?1:0;
   r.push([near>0,near===2?`Based at ${j.from}`:near===1?`Based nearby (${c.base})`:`Based in ${city(c.base)}`,5]);s+=near?5:0;
-  if(c.rate>j.rate){r.push([false,`Rate £${c.rate} above budget`,0]);s-=10}
+  if(rateIn(c,j)>j.rate){r.push([false,`Rate ${j.cur}${rateIn(c,j)} above budget`,0]);s-=10}
   return{s:Math.max(0,Math.min(100,s)),r,av};
 }
 
 /* ---------- views ---------- */
 const STEPS=[
- ['post','Post a trip','client',()=>'A charter operator needs a cabin attendant. Adjust the trip if you like, then press <b>Find matching crew</b>.'],
- ['matches','See matched crew','client',()=>'Crew are ranked by how well they fit, with the reasons shown. Open a profile, then press <b>Request booking</b>.'],
- ['bookings','Message the crew','client',()=>'Every booking has its own chat. Send a message and the crew member replies.'],
+ ['post','Post a trip','client',()=>'You are a charter operator that needs a cabin attendant. Adjust the trip if you like, then press <b>Find matching crew</b>.'],
+ ['matches','See matched crew','client',()=>'Crew are ranked by how well they fit, with the reasons shown. Every one is personally vouched for. Open a profile, then press <b>Request booking</b>.'],
+ ['bookings','Message the crew','client',()=>'Every booking shows the day rate plus the Visota fee, and has its own chat. Send a message and the crew member replies.'],
  ['requests','Crew accepts','crew',()=>`Now see it from ${esc(byId(S.me).name.split(' ')[0])}'s side. Press <b>Accept</b> to confirm the booking.`],
  ['profile','Crew profile','crew',()=>'The crew member keeps certificates and availability up to date, and can refer colleagues they have flown with. Tap calendar days to mark them unavailable.'],
- ['vetting','Team vets crew','admin',()=>'Nobody goes live without a referral from verified crew and checked documents. Tick each document for an applicant, then press <b>Approve and publish</b>.']];
+ ['vetting','Team vets crew','admin',()=>'Nobody joins the pool without a referral from verified crew and a checked UK CAA or EASA attestation. Tick each document for an applicant, then press <b>Approve and publish</b>.']];
 const ROLE_OF=v=>STEPS.find(x=>x[0]===v)[2];
-const ROLE_NAME={client:'Client',crew:'Crew',admin:'Visota team'};
+const ROLE_NAME={client:'Operator',crew:'Crew',admin:'Visota team'};
 
 function routeSvg(j){
   return `<svg viewBox="0 0 400 120" role="img" aria-label="Route ${j.from} to ${j.to}">
@@ -311,7 +332,7 @@ function routeSvg(j){
 }
 function routeCard(j,extra=''){
   return `<div class="route">${routeSvg(j)}
-  <div class="meta"><div>From<b>${AP[j.from][0]}</b></div><div>To<b>${AP[j.to][0]}</b></div><div>Dates<b>${fmtS(j.start)} to ${fmtS(j.end)}</b></div><div>Aircraft<b>${j.type}</b></div><div>Day rate<b>up to £${j.rate}</b></div><div>Crew<b>${j.crew} cabin attendant${j.crew>1?'s':''}</b></div></div>${extra}</div>`;
+  <div class="meta"><div>From<b>${AP[j.from][0]}</b></div><div>To<b>${AP[j.to][0]}</b></div><div>Dates<b>${fmtS(j.start)} to ${fmtS(j.end)}</b></div><div>Aircraft<b>${j.type}</b></div><div>Day rate<b>up to ${j.cur}${j.rate}</b></div><div>Crew<b>${j.crew} cabin attendant${j.crew>1?'s':''}</b></div></div>${extra}</div>`;
 }
 const opt=(arr,v,lab=x=>x)=>arr.map(x=>`<option value="${x}" ${x===v?'selected':''}>${lab(x)}</option>`).join('');
 const chipSet=(id,all,on)=>`<div class="chips" id="${id}">${all.map(x=>`<button type="button" class="chip" data-v="${x}" aria-pressed="${on.includes(x)}">${x}</button>`).join('')}</div>`;
@@ -327,14 +348,15 @@ function vPost(){
    <div class="f"><label for="j-end">End</label><input type="date" id="j-end" value="${j.end}"></div></div>
    <div class="row"><div class="f"><label for="j-type">Aircraft type</label><select id="j-type">${opt(TYPES,j.type)}</select></div>
    <div class="f"><label for="j-crew">Crew needed</label><select id="j-crew">${opt([1,2,3],j.crew)}</select></div>
-   <div class="f"><label for="j-rate">Max day rate (£)</label><input type="number" id="j-rate" min="100" step="5" value="${j.rate}"></div></div>
+   <div class="f"><label for="j-rate">Max day rate</label><input type="number" id="j-rate" min="100" step="5" value="${j.rate}"></div>
+   <div class="f"><label for="j-cur">Currency</label><select id="j-cur">${opt(['€','£'],j.cur,x=>x==='€'?'€ EUR':'£ GBP')}</select></div></div>
    <div class="f"><label>Languages wanted</label>${chipSet('j-langs',LANGS,j.langs)}</div>
-   <div class="f"><label>Required certificates</label>${chipSet('j-certs',CERTS,j.certs)}<p class="note">A valid SEP for the aircraft type is always checked.</p></div>
+   <div class="f"><label>Required certificates</label>${chipSet('j-certs',CERTS,j.certs)}<p class="note">The cabin crew attestation can be UK CAA or EASA. A valid SEP for the aircraft type is always checked.</p></div>
    <div class="f"><label for="j-notes">Notes for crew</label><textarea id="j-notes">${esc(j.notes)}</textarea></div>
    <button class="btn gold" type="submit">Find matching crew</button>
   </form>
   <div>${routeCard(j,`<p class="hl"><b>${n}</b> verified crew are a strong match right now.</p>`)}
-  <div class="panel" style="margin-top:16px"><h3>How it works for clients</h3><p class="note" style="font-size:15px">Crew join by invitation only: each one is referred by a verified crew member who has flown with them, then checked by our team before going live. You see certificate expiry dates against your trip, send a booking request, and agree the contract directly. Payment stays off-platform in this first version.</p></div></div></div>`;
+  <div class="panel" style="margin-top:16px"><h3>How it works for operators</h3><p class="note" style="font-size:15px">You book from a small, curated pool. Crew join by invitation only: each one is personally vouched for by verified crew they have flown with, and our team checks their UK CAA or EASA attestation and training before they go live. Crew can be based anywhere. You see certificate expiry dates against your trip and pay the crew day rate plus a ${FEE}% Visota booking fee. Crew use Visota free.</p></div></div></div>`;
 }
 
 function vMatches(){
@@ -343,13 +365,13 @@ function vMatches(){
   if(S.f.avail)L=L.filter(x=>x.av);
   L.sort(S.f.sort==='rate'?(a,b)=>a.c.rate-b.c.rate:(a,b)=>(b.av-a.av)||(b.s-a.s));
   const sent=id=>S.book.find(b=>b.crew===id&&b.from===j.from&&b.start===j.start);
-  return `<div class="head"><div><h1>Matched crew</h1><p>${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}. Ranked by fit, with the reasons shown.</p></div><button class="btn alt sm" data-go="post">Edit trip</button></div>
+  return `<div class="head"><div><h1>Matched crew</h1><p>${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}. Ranked by fit from our curated, vouched-for pool, with the reasons shown.</p></div><button class="btn alt sm" data-go="post">Edit trip</button></div>
   <div class="filters"><label class="tog"><input type="checkbox" id="f-avail" ${S.f.avail?'checked':''}> Available only</label>
   <label class="tog"><input type="checkbox" id="f-ver" ${S.f.ver?'checked':''}> Verified only</label>
   <label for="f-sort" class="tog">Sort <select id="f-sort"><option value="score" ${S.f.sort==='score'?'selected':''}>Best match</option><option value="rate" ${S.f.sort==='rate'?'selected':''}>Lowest rate</option></select></label></div>
   <div class="matches">${L.map(({c,s,r,av:ok})=>{const b=sent(c.id);return `<div class="card m ${ok?'':'dim'}">${av(c)}
    <div><div class="who"><h3>${esc(c.name)}</h3>${verified(c)}${c.status==='pending'?'<span class="tag warn">Not yet vetted</span>':''}</div>
-   <div class="sub">${AP[c.base][0]} · ${c.years} yrs · ${c.langs.join(', ')} · £${c.rate}/day</div>${refBy(c)}
+   <div class="sub">${AP[c.base][0]} · ${c.years} yrs · ${c.langs.join(', ')} · ${c.cur}${c.rate}/day${c.cur!==j.cur?` (about ${j.cur}${rateIn(c,j)})`:''}</div>${refBy(c)}
    <div class="chips" style="margin-top:10px">${r.map(([g,t])=>`<span class="tag ${g?'ok':'bad'}">${g?'✓':'✕'} ${t}</span>`).join('')}</div>
    <div class="acts"><button class="btn alt sm" data-prof="${c.id}">View profile</button>${b?`<span class="tag acc">Request ${b.status}</span>`:`<button class="btn sm" data-req="${c.id}" ${ok?'':'disabled'}>Request booking</button>`}</div></div>
    <div class="score"><b>${s}%</b><div class="meter"><i style="width:${s}%"></i></div><span class="note">match</span></div></div>`}).join('')||'<div class="empty">No crew match these filters.</div>'}</div>`;
@@ -367,7 +389,7 @@ function profileBody(c,ctx){
   const until=ctx==='client'?S.job.end:null;
   return `<div class="ph">${av(c,'lg')}<div><h2>${esc(c.name)}</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">${verified(c)}${c.status==='pending'?'<span class="tag warn">Awaiting vetting</span>':''}<span class="tag">Freelance cabin attendant</span></div></div></div>
   <p style="margin:0">${esc(c.about)}</p>
-  <div class="kv"><div>Base<b>${AP[c.base][0]} (${c.base})</b></div><div>Experience<b>${c.years} years</b></div><div>Languages<b>${c.langs.join(', ')}</b></div><div>Day rate<b>£${c.rate}</b></div></div>
+  <div class="kv"><div>Base<b>${AP[c.base][0]} (${c.base})</b></div><div>Experience<b>${c.years} years</b></div><div>Languages<b>${c.langs.join(', ')}</b></div><div>Day rate<b>${c.cur}${c.rate}</b></div></div>
   <div class="sec"><h3>Referral</h3>${c.ref?.by==='founding'?'<p class="note" style="font-size:15px;margin:0">Founding crew member, interviewed and vetted in person by the Visota team.</p>':`<p class="quote">${esc(c.ref.note)}</p><p class="note" style="margin:0">${esc(byId(c.ref.by).name)}, ${byId(c.ref.by).status==='live'?'verified Visota crew':'not yet verified'}</p>`}</div>
   <div class="sec"><h3>Aircraft types</h3><div class="chips">${c.types.map(t=>`<span class="tag acc">${t}</span>`).join('')}</div></div>
   <div class="sec"><h3>Qualifications and certificates</h3><div class="scroll"><table class="stack"><thead><tr><th>Certificate</th><th>Issued by</th><th>Expires</th><th>Status</th></tr></thead><tbody>
@@ -384,7 +406,7 @@ function openProfile(id){
 function openRequest(id){
   const c=byId(id);const j=S.job;
   document.getElementById('dlgc').innerHTML=`<button class="x" data-close aria-label="Close">×</button><h2>Request ${esc(c.name.split(' ')[0])}</h2>
-  <p class="note" style="font-size:15px">${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}, £${Math.min(c.rate,j.rate)} per day.</p>
+  <p class="note" style="font-size:15px">${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}, ${j.type}.</p>${price(Math.min(rateIn(c,j),j.rate),j.cur,days(j.start,j.end)+1)}
   <form id="reqf"><div class="f"><label for="req-msg">Message</label><textarea id="req-msg">Hi ${esc(c.name.split(' ')[0])}, we have a ${j.type} trip from ${AP[j.from][0]} to ${AP[j.to][0]}, ${fmtS(j.start)} to ${fmtS(j.end)}. ${esc(j.notes)} Would you be available?</textarea></div>
   <button class="btn" type="submit" data-for="${c.id}">Send booking request</button></form>`;
   const d=document.getElementById('dlg');if(!d.open)d.showModal();
@@ -398,7 +420,7 @@ function chatView(list,side){
   const st={pending:'warn',confirmed:'ok',declined:'bad'};
   return `<div class="chat"><div class="list">${list.map(x=>`<button data-sel="${x.id}" class="${x.id===S.sel?'on':''}">${side==='client'?av(byId(x.crew)):`<span class="av" style="background:#2b3447;width:42px;height:42px;font-size:16px">${ini(x.client)}</span>`}
    <span><b>${other(x)}</b><br><span class="note">${x.from} to ${x.to} · ${fmtS(x.start)}</span><br><span class="tag ${st[x.status]}">${x.status}</span></span></button>`).join('')}</div>
-  <div class="thread"><div class="thead"><div><h3>${other(b)}</h3><span class="note">${AP[b.from][0]} to ${AP[b.to][0]} · ${fmtS(b.start)} to ${fmtS(b.end)} · ${b.type} · £${b.rate}/day</span></div>
+  <div class="thread"><div class="thead"><div><h3>${other(b)}</h3><span class="note">${AP[b.from][0]} to ${AP[b.to][0]} · ${fmtS(b.start)} to ${fmtS(b.end)} · ${b.type} · ${b.cur}${b.rate}/day + ${FEE}% Visota fee</span></div>
    ${side==='crew'&&b.status==='pending'?`<div style="display:flex;gap:8px"><button class="btn ok sm" data-acc="${b.id}">Accept</button><button class="btn bad sm" data-dec="${b.id}">Decline</button></div>`:`<span class="tag ${st[b.status]}">${b.status==='pending'?'Waiting for crew':b.status}</span>`}</div>
    <div class="msgs" id="msgs">${b.msgs.map(([w,t])=>w==='sys'?`<div class="bub sys">${esc(t)}</div>`:`<div class="bub ${w===side?'me':''}"><small>${w==='client'?esc(b.client):esc(c.name)}</small>${esc(t)}</div>`).join('')}</div>
    <form class="send" id="sendf"><label for="msg-in" class="note" hidden>Message</label><input id="msg-in" placeholder="Write a message" autocomplete="off"><button class="btn sm">Send</button></form></div></div>`;
@@ -410,14 +432,14 @@ function vBookings(){
 }
 function vRequests(){
   const me=byId(S.me);const L=S.book.filter(b=>b.crew===S.me);
-  return `<div class="head"><div><h1>Booking requests</h1><p>Signed in as ${esc(me.name)}. Accept or decline, and chat with the client.</p></div>${meSel()}</div>${chatView(L,'crew')}`;
+  return `<div class="head"><div><h1>Booking requests</h1><p>Signed in as ${esc(me.name)}. Accept or decline, and chat with the operator.</p></div>${meSel()}</div>${chatView(L,'crew')}`;
 }
 function meSel(){return `<div><label for="me-sel">Signed in as</label><select id="me-sel" style="width:auto">${S.crew.filter(c=>c.status==='live').map(c=>`<option value="${c.id}" ${c.id===S.me?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>`}
 function vProfile(){
   const c=byId(S.me);
   const exp=c.certs.filter(x=>certState(x[2])[0]!=='ok');
   const pend=S.book.filter(b=>b.crew===c.id&&b.status==='pending').length;
-  return `<div class="head"><div><h1>My profile</h1><p>This is what clients see. Tap days in the calendar to mark yourself unavailable.</p></div>${meSel()}</div>
+  return `<div class="head"><div><h1>My profile</h1><p>This is what operators see. Visota is free for crew: you keep your full day rate. Tap days in the calendar to mark yourself unavailable.</p></div>${meSel()}</div>
   <div class="grid2"><div class="card">${profileBody(c,'crew')}</div>
   <div style="display:grid;gap:16px">
    <div class="route"><h3>Your week ahead</h3><div class="meta"><div>Booking requests<b style="font:400 38px var(--serif);color:var(--goldhi)">${pend}</b></div><div>Profile views this week<b style="font:400 38px var(--serif);color:var(--goldhi)">${14+parseInt(c.id.slice(1))*3}</b></div><div>Status<b>${c.status==='live'?'Verified and live':'Awaiting vetting'}</b></div></div>
@@ -434,12 +456,12 @@ function vProfile(){
 function vVetting(){
   const P=S.crew.filter(c=>c.status==='pending');const live=S.crew.filter(c=>c.status==='live');
   const soon=[];live.forEach(c=>c.certs.forEach(x=>{if(certState(x[2])[0]!=='ok')soon.push([c,x])}));
-  return `<div class="head"><div><h1>Crew vetting</h1><p>Every applicant needs a referral from verified crew, and every document is checked before a profile goes live. Tick each document once you have seen the original.</p></div></div>
+  return `<div class="head"><div><h1>Crew vetting</h1><p>Every applicant needs a referral from verified crew, and every document is checked before a profile goes live, including the UK CAA or EASA cabin crew attestation. Tick each document once you have seen the original.</p></div></div>
   <div class="stats"><div><b>${live.length}</b><span>Verified crew live</span></div><div><b>${P.length}</b><span>Waiting for vetting</span></div><div><b>${S.book.length}</b><span>Booking requests</span></div><div><b>${S.book.filter(b=>b.status==='confirmed').length}</b><span>Confirmed bookings</span></div></div>
   <div class="grid2"><div class="vq">${P.length?P.map(c=>{const chk=S.reasons[c.id]||{};const all=c.certs.every((_,i)=>chk[i]);const bad=c.certs.some(x=>certState(x[2])[0]==='bad');
    return `<div class="card"><div class="ph" style="margin:0 0 10px">${av(c)}<div><h3>${esc(c.name)}</h3><span class="note">Applied ${c.applied} · ${AP[c.base][0]} · ${c.years} yrs · ${c.types.join(', ')}</span></div></div>
    <div class="refrow"><span>Referred by <b>${esc(byId(c.ref.by).name)}</b><span class="note">${esc(c.ref.note)}</span></span><span class="tag ${refOk(c)?'ok':'bad'}">${refOk(c)?'Referrer verified':'Referrer not verified'}</span></div>
-   ${c.certs.map((x,i)=>{const [k,t]=certState(x[2]);return `<div class="doc"><label class="tog" style="font-weight:500"><input type="checkbox" data-chk="${c.id}:${i}" ${chk[i]?'checked':''}> ${x[0]}.pdf</label><span><span class="note">${fmt(x[2])}</span> <span class="tag ${k}">${t}</span></span></div>`}).join('')}
+   ${c.certs.map((x,i)=>{const [k,t]=certState(x[2]);return `<div class="doc"><label class="tog" style="font-weight:500"><input type="checkbox" data-chk="${c.id}:${i}" ${chk[i]?'checked':''}> ${x[0]}.pdf<span class="note"> · ${x[1]}</span></label><span><span class="note">${fmt(x[2])}</span> <span class="tag ${k}">${t}</span></span></div>`}).join('')}
    ${bad?'<p class="tag bad" style="margin-top:12px;white-space:normal">One certificate has expired. Ask for a renewal before approving.</p>':''}
    ${refOk(c)?'':`<p class="tag bad" style="margin-top:12px;white-space:normal">${esc(byId(c.ref.by).name)} is not verified yet. Approve them first, or ask for a referral from verified crew.</p>`}
    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn ok sm" data-appr="${c.id}" ${all&&!bad&&refOk(c)?'':'disabled'}>Approve and publish</button><button class="btn alt sm" data-ask="${c.id}">Ask for documents</button><button class="btn bad sm" data-rej="${c.id}">Reject</button></div></div>`}).join(''):'<div class="card empty">The queue is clear. New applicants appear here.</div>'}</div>
@@ -455,7 +477,7 @@ function render(){
   const k=STEPS.findIndex(x=>x[0]===S.view);
   document.getElementById('nav').innerHTML=STEPS.map(([v,t,r],i)=>`<li class="${i===k?'on':i<k?'done':''}"><button data-go="${v}" ${i===k?'aria-current="step"':''}><span class="num">${i<k?'✓':i+1}</span><b>${t}</b><small>${ROLE_NAME[r]}</small></button>${badge(v)}</li>`).join('');
   const me=byId(S.me);
-  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the client<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">V</span><span>You are<b>The Visota team</b></span>`;
+  const who=S.role==='client'?`<span class="av" style="background:#2b3447" aria-hidden="true">AJ</span><span>You are the operator<b>${MYCLIENT}</b></span>`:S.role==='crew'?`${av(me)}<span>You are the crew member<b>${esc(me.name)}</b></span>`:`<span class="av" style="background:#4a3b2a" aria-hidden="true">V</span><span>You are<b>The Visota team</b></span>`;
   const nx=STEPS[k+1];
   document.getElementById('guide').innerHTML=`<div class="who2">${who}</div><p class="hint"><em>Step ${k+1} of ${STEPS.length}</em>${STEPS[k][3]()}</p>
    <div class="gnav">${k?`<button class="btn alt sm" data-go="${STEPS[k-1][0]}">Back</button>`:''}${nx?`<button class="btn gold sm" data-go="${nx[0]}">Next<span class="nl">: ${nx[1].toLowerCase()}</span></button>`:'<button class="btn gold sm" data-go="post">Back to the start</button>'}</div>`;
@@ -470,7 +492,7 @@ function go(v){if(!V[v])return;S.view=v;if(location.hash!=='#'+v)history.replace
 function readJob(){
   const g=id=>document.getElementById(id);if(!g('jobf'))return;
   const j=S.job;j.from=g('j-from').value;j.to=g('j-to').value;j.start=g('j-start').value||j.start;j.end=g('j-end').value||j.end;
-  if(j.end<j.start)j.end=j.start;j.type=g('j-type').value;j.crew=+g('j-crew').value;j.rate=+g('j-rate').value||j.rate;j.notes=g('j-notes').value;
+  if(j.end<j.start)j.end=j.start;j.type=g('j-type').value;j.crew=+g('j-crew').value;j.rate=+g('j-rate').value||j.rate;if(g('j-cur').value!==j.cur){j.rate=conv(j.rate,j.cur,g('j-cur').value);j.cur=g('j-cur').value}j.notes=g('j-notes').value;
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
@@ -483,10 +505,10 @@ document.addEventListener('click',e=>{
   if('close' in d){document.getElementById('dlg').close();return}
   if(d.sel){S.sel=d.sel;render();return}
   if(d.acc||d.dec){const b=S.book.find(x=>x.id===(d.acc||d.dec));b.status=d.acc?'confirmed':'declined';
-    b.msgs.push(['sys',d.acc?`${byId(b.crew).name} accepted. Booking confirmed, contract and payment agreed off-platform.`:`${byId(b.crew).name} declined this request.`]);
+    b.msgs.push(['sys',d.acc?`${byId(b.crew).name} accepted. Booking confirmed. The operator pays the day rate plus the Visota fee, and you are paid in full.`:`${byId(b.crew).name} declined this request.`]);
     if(d.acc){const c=byId(b.crew);c.off.push([b.start,b.end])}
-    render();toast(d.acc?'Booking confirmed. The client has been emailed.':'Request declined');return}
-  if(d.appr){const c=byId(d.appr);c.status='live';render();toast(`${c.name} is verified and now appears in client matches`);return}
+    render();toast(d.acc?'Booking confirmed. The operator has been emailed.':'Request declined');return}
+  if(d.appr){const c=byId(d.appr);c.status='live';render();toast(`${c.name} is verified and now appears in operator matches`);return}
   if(d.rej){const c=byId(d.rej);c.status='rejected';render();toast(`${c.name} rejected and told why by email`);return}
   if(d.ask){toast(`Request for updated documents sent to ${byId(d.ask).name}`);return}
   if(d.remind){toast(`Renewal reminder sent to ${d.remind}`);return}
@@ -512,7 +534,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='jobf'){readJob();go('matches');return}
   if(f.id==='reff'){const n=document.getElementById('ref-name').value.trim();if(!n)return;S.invites.push({by:S.me,name:n,flown:document.getElementById('ref-flown').value.trim()});render();toast(`Invitation sent to ${n}. Your referral goes with their application.`);return}
   if(f.id==='reqf'){const id=f.querySelector('[data-for]').dataset.for;const c=byId(id);const j=S.job;
-    const b={id:'b'+Date.now(),crew:id,client:MYCLIENT,from:j.from,to:j.to,start:j.start,end:j.end,type:j.type,rate:Math.min(c.rate,j.rate),status:'pending',msgs:[['client',document.getElementById('req-msg').value.trim()||'Are you available?']]};
+    const b={id:'b'+Date.now(),crew:id,client:MYCLIENT,from:j.from,to:j.to,start:j.start,end:j.end,type:j.type,rate:Math.min(rateIn(c,j),j.rate),cur:j.cur,status:'pending',msgs:[['client',document.getElementById('req-msg').value.trim()||'Are you available?']]};
     S.book.unshift(b);S.sel=b.id;S.me=id;document.getElementById('dlg').close();go('bookings');toast(`Request sent to ${c.name}. Press Next to see it from the crew side.`);return}
   if(f.id==='sendf'){const i=document.getElementById('msg-in');const v=i.value.trim();if(!v)return;
     const b=S.book.find(x=>x.id===S.sel);const side=S.role==='crew'?'crew':'client';b.msgs.push([side,v]);render();
@@ -521,10 +543,10 @@ document.addEventListener('submit',e=>{
   }
 });
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(V[v]&&v!==S.view)go(v)});
-addEventListener('claude:export',e=>e.detail.setRows('#app',S.crew.map(c=>({Name:c.name,Base:AP[c.base][0],Status:c.status,'Referred by':c.ref?.by==='founding'?'Founding crew':byId(c.ref.by).name,Languages:c.langs.join(', '),Aircraft:c.types.join(', '),'Day rate':'£'+c.rate}))));
+addEventListener('claude:export',e=>e.detail.setRows('#app',S.crew.map(c=>({Name:c.name,Base:AP[c.base][0],Status:c.status,'Referred by':c.ref?.by==='founding'?'Founding crew':byId(c.ref.by).name,Languages:c.langs.join(', '),Aircraft:c.types.join(', '),'Day rate':c.cur+c.rate}))));
 
 function start(d){
-  S=d&&d.crew?d:fresh();S.invites??=[];if(!S.crew[0].ref)S=fresh();
+  S=d&&d.crew?d:fresh();S.invites??=[];if(!S.crew[0].ref||!S.crew[0].cur||!S.job.cur)S=fresh();
   const v=location.hash.slice(1);if(V[v])S.view=v;
   render();
 }

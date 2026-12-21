@@ -1,6 +1,6 @@
 # Visota Air Talent
 
-Visota Air Talent is the crew platform from Visota: a referral-only marketplace connecting private aviation clients with vetted freelance cabin crew. GitHub Pages serves this repository as a static site.
+Visota Air Talent is the crew platform from Visota: a referral-only marketplace where private aviation operators book vetted freelance cabin crew, wherever they are based. Crew are checked against UK CAA or EASA cabin crew attestations and use it free. Operators pay a 10 to 15% booking fee. GitHub Pages serves this repository as a static site.
 
 - `index.html`: the landing page. Explains the problem and the core features (including referral-only crew) and has a "Register your interest" form.
 - `demo/index.html`: the clickable, single-file MVP demo. All people, companies and rates are sample data.
@@ -19,8 +19,8 @@ The form posts to the URL in `FORM_ENDPOINT` near the bottom of `index.html`. Wh
 
 Open `demo/index.html` in a browser. A six step guided walkthrough runs across the top. Use Next and Back, or jump to any step:
 
-- **Client:** post a trip, see crew ranked by fit (aircraft type, SEP, certificates valid through the trip, languages, availability, base, rate), open a verified profile, send a booking request, chat.
-- **Crew:** see your profile as clients see it, mark days unavailable, accept or decline requests, chat.
-- **Admin:** tick off each document, approve or reject applicants, send renewal reminders for expiring certificates.
+- **Operator:** post a trip (in euros or pounds), see crew ranked by fit (aircraft type, SEP, certificates valid through the trip, languages, availability, base, rate), open a verified profile, send a booking request showing the day rate plus the Visota fee, chat.
+- **Crew:** see your profile as operators see it, mark days unavailable, accept or decline requests, chat.
+- **Admin:** tick off each document (including the UK CAA or EASA attestation), approve or reject applicants, send renewal reminders for expiring certificates.
 
-No backend: state lives in the page. Planned production stack (from the product brief): Next.js, Supabase, Resend, Stripe Connect later.
+No backend: state lives in the page. Planned production stack (decided 19 Dec 2026): a React website, a Python (FastAPI) back end, Supabase for the database and logins, and Stripe Connect for payments. The demo's 12% fee and pound-to-euro conversion are sample values.
